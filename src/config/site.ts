@@ -16,8 +16,8 @@ export const site = {
   /** 用于 og:site_name / logo alt */
   shortEn: "XIANGWEI NOODLE",
 
-  /** 站点根 URL（部署后请改成真实域名，影响 canonical / sitemap / JSON-LD） */
-  url: "https://www.xiangwei-noodle.com",
+  /** 站点根 URL（影响 canonical / sitemap / JSON-LD / OG 分享链接） */
+  url: "https://nextcoo.cn",
 
   /** 联系方式 */
   contact: {

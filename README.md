@@ -101,7 +101,11 @@ npx wrangler login
 
 #### 4. 部署
 
+##### 方式一：本地推（最快）
+
 ```bash
+npm install
+npx wrangler login
 npm run cf:deploy
 ```
 
@@ -113,6 +117,38 @@ npm run cf:deploy
 ```bash
 npm run cf:preview    # 默认 http://localhost:8788
 ```
+
+##### 方式二：GitHub 自动构建（推荐，后续改代码自动部署）
+
+仓库已推送到 GitHub 后，在 Cloudflare 控制台：
+
+**Workers & Pages → Create → Import a repository → 选 `gatesfly1/nextcoo` → 点 "Create application"**
+
+在 "Set up your application" 表单里这样填：
+
+| 字段 | 填写内容 | 说明 |
+| --- | --- | --- |
+| Project name | `xiangwei-noodle` | **必须与 [wrangler.jsonc](wrangler.jsonc) 的 `name` 一致**，不一致会导致构建失败 |
+| Build command | `npm run cf:build` | 生成 `.open-next/` 产物 |
+| Deploy command | `npx opennextjs-cloudflare deploy` | 构建并部署（也可填 `npx wrangler deploy`，此时必须确保 Build command 已执行成功） |
+| Preview command | `npx opennextjs-cloudflare preview` | PR 的预览部署 |
+| Root directory | 留空 | 仓库根目录即项目根目录 |
+| Build output directory | 留空 | Workers Builds 会自动处理 |
+
+其他设置：
+
+- **Node 版本**：构建镜像默认 Node 24，本项目要求 ≥ 20.9，无需设置；如需固定可加环境变量 `NODE_VERSION=22`
+- **环境变量**：部署本身不需要。只有跑 `npm run og` 生图脚本才需要 `MINIMAX_API_KEY`
+- **启用 Preview builds**：建议开启，每个 PR 会生成独立预览 URL
+
+配置好后，每次推送 `master` 分支都会自动重新构建部署。
+
+##### 方式三：绑定自定义域名
+
+Workers → `xiangwei-noodle` → Settings → Domains → Add Custom Domain，填入你的域名。
+
+完成后打开 [wrangler.jsonc](wrangler.jsonc)，把 `routes` 段的注释去掉并填好域名，
+这样后续 GitHub 自动构建才会带上自定义域路由（否则只有 `*.workers.dev` 地址可用）。
 
 #### 5. 验证
 

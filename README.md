@@ -61,7 +61,7 @@ npm run lint
 npm run build && npm start
 ```
 
-辅助脚本：
+辅助脚本（均为纯本地工具，不依赖任何外部 API）：
 
 ```bash
 npm run og           # 重新生成 public/og-image.png
@@ -138,7 +138,7 @@ npm run cf:preview    # 默认 http://localhost:8788
 其他设置：
 
 - **Node 版本**：构建镜像默认 Node 24，本项目要求 ≥ 20.9，无需设置；如需固定可加环境变量 `NODE_VERSION=22`
-- **环境变量**：部署本身不需要。只有跑 `npm run og` 生图脚本才需要 `MINIMAX_API_KEY`
+- **环境变量**：不需要任何环境变量，站点不依赖数据库或第三方服务
 - **启用 Preview builds**：建议开启，每个 PR 会生成独立预览 URL
 
 配置好后，每次推送 `master` 分支都会自动重新构建部署。

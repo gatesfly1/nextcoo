@@ -53,7 +53,7 @@ export type Product = {
   rating: { value: number; count: number };
   /** 视觉主题（用于 SVG 商品图降级方案） */
   visual: { base: string; broth: string; accent: string };
-  /** 商品实拍图路径（由 scripts/generate-images.mjs 生成） */
+  /** 商品实拍图路径（public/img/products/ 下的 webp 文件） */
   image?: string;
 };
 

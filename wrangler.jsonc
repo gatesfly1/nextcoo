@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xiangwei-noodle",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "xiangwei-noodle",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+  // 绑定自定义域名：先在 Cloudflare 控制台的 Workers → 该 Worker → Settings → Domains
+  // 添加自定义域并完成 DNS 托管后，把下面的 routes 段打开并改成你的域名。
+  // 不配置 routes 时会使用默认的 *.workers.dev 子域，同样可以直接上线。
+  //
+  // "routes": [
+  //   { "pattern": "xiangwei-noodle.com", "custom_domain": true },
+  //   { "pattern": "www.xiangwei-noodle.com", "custom_domain": true }
+  // ],
+}

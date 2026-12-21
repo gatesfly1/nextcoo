@@ -1,0 +1,34 @@
+{
+  "name": "xiangwei-noodle",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "og": "node scripts/generate-og.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs src",
+    "cf:build": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build",
+    "cf:preview": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
+  }
+}

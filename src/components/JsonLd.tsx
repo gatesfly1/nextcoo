@@ -1,0 +1,354 @@
+import { site } from "@/config/site";
+import { faqs } from "@/data/faq";
+import { products } from "@/data/products";
+
+/**
+ * JSON-LD 结构化数据组件
+ * 覆盖：Organization、LocalBusiness、WebSite、SearchAction、Product、FAQPage、BreadcrumbList、ItemList
+ */
+
+export function OrganizationJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    alternateName: [site.enName, "襄味牛面代购", "襄阳牛肉面代购"],
+    url: site.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${site.url}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${site.url}/og-image.png`,
+    description: site.summary,
+    slogan: site.slogan,
+    foundingLocation: {
+      "@type": "Place",
+      name: `${site.origin.province} ${site.origin.city}`,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.origin.address,
+      addressLocality: site.origin.city,
+      addressRegion: site.origin.province,
+      addressCountry: "CN",
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: site.contact.phone,
+        contactType: "customer service",
+        areaServed: "CN",
+        availableLanguage: ["zh-CN"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        availableLanguage: ["zh-CN"],
+      },
+    ],
+    sameAs: [site.social.weibo, site.social.xiaohongshu, site.social.douyin],
+    vatID: site.contact.creditCode,
+    knowsAbout: [
+      "襄阳牛肉面",
+      "襄阳碱面",
+      "牛油辣子",
+      "牛骨浓汤",
+      "产地代购",
+      "食品代发货",
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function LocalBusinessJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${site.url}/#localbusiness`,
+    name: site.name,
+    image: `${site.url}/og-image.png`,
+    url: site.url,
+    telephone: site.contact.phone,
+    priceRange: "¥19 - ¥298",
+    parentOrganization: { "@id": `${site.url}/#organization` },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.origin.address,
+      addressLocality: site.origin.city,
+      addressRegion: site.origin.province,
+      addressCountry: "CN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.origin.geo.lat,
+      longitude: site.origin.geo.lng,
+    },
+    areaServed: [
+      { "@type": "Country", name: "中国" },
+      { "@type": "AdministrativeArea", name: "湖北省" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "09:00",
+        closes: "22:00",
+      },
+    ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "5035",
+      bestRating: "5",
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function WebSiteJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    inLanguage: "zh-CN",
+    publisher: { "@id": `${site.url}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${site.url}/products?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function FaqJsonLd({ items = faqs }: { items?: typeof faqs }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/#faq`,
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function ProductJsonLd({ slug }: { slug: string }) {
+  const product = products.find((p) => p.slug === slug);
+  if (!product) return null;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${site.url}/products/${product.slug}#product`,
+    name: product.name,
+    image: [
+      `${site.url}${product.image ?? "/og-image.png"}`,
+      `${site.url}/og-image.png`,
+    ],
+    description: product.short,
+    sku: product.slug,
+    category: product.category,
+    brand: { "@type": "Brand", name: site.name },
+    countryOfOrigin: { "@type": "Country", name: "中国" },
+    material: product.specs.map((s) => `${s.label}: ${s.value}`).join("；"),
+    weight: {
+      "@type": "QuantitativeValue",
+      name: "净含量",
+      value: product.variants[0]?.netContent ?? product.netContent,
+    },
+    additionalProperty: product.specs.map((s) => ({
+      "@type": "PropertyValue",
+      name: s.label,
+      value: s.value,
+    })),
+    offers: product.variants.map((v) => ({
+      "@type": "Offer",
+      name: v.label,
+      sku: `${product.slug}-${v.id}`,
+      price: v.price.toFixed(2),
+      priceCurrency: "CNY",
+      availability:
+        product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      url: `${site.url}/products/${product.slug}`,
+      seller: { "@id": `${site.url}/#organization` },
+      itemCondition: "https://schema.org/NewCondition",
+      weight: {
+        "@type": "QuantitativeValue",
+        name: "净含量",
+        value: v.netContent ?? product.netContent,
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "8",
+          currency: "CNY",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "CN",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 2,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 4,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "CN",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+      },
+    })),
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: product.rating.value.toFixed(1),
+      reviewCount: product.rating.count,
+      bestRating: "5",
+      worstRating: "1",
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function HowToJsonLd({
+  name,
+  steps,
+  description,
+}: {
+  name: string;
+  steps: string[];
+  description: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      text: s,
+      name: `第 ${i + 1} 步`,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function BreadcrumbJsonLd({
+  items,
+}: {
+  items: { name: string; url: string }[];
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function ItemListJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${site.url}/products#itemlist`,
+    name: "襄味牛面全部商品",
+    numberOfItems: products.length,
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${site.url}/products/${p.slug}`,
+      name: p.name,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}

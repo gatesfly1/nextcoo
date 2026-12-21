@@ -131,12 +131,14 @@ export function Footer() {
                 {site.origin.address}
               </span>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Icon name="phone" width={16} height={16} className="shrink-0 text-lacquer-bright" />
-              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="hover:text-paper">
-                {site.contact.phone}
-              </a>
-            </li>
+            {site.contact.phone ? (
+              <li className="flex items-center gap-2.5">
+                <Icon name="phone" width={16} height={16} className="shrink-0 text-lacquer-bright" />
+                <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="hover:text-paper">
+                  {site.contact.phone}
+                </a>
+              </li>
+            ) : null}
             <li className="flex items-center gap-2.5">
               <Icon name="message-circle" width={16} height={16} className="shrink-0 text-lacquer-bright" />
               <span>微信 {site.contact.wechat}</span>

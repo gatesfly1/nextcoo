@@ -124,7 +124,6 @@ export default function AboutPage() {
                 ["运营主体", site.contact.company],
                 ["统一社会信用代码", site.contact.creditCode],
                 ["发货地址", site.origin.address],
-                ["客服电话", site.contact.phone],
                 ["客服微信", site.contact.wechat],
                 ["服务时间", site.contact.serviceHours],
               ].map(([k, v]) => (

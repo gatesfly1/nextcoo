@@ -45,6 +45,9 @@ yarn-error.log*
 server.log
 *.log
 
+# 内部运维文档（不上传 GitHub）
+DEPLOY.md
+
 # vercel
 .vercel
 

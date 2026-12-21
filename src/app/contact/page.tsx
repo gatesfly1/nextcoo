@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "联系我们 | 襄阳牛肉面代购客服与门店信息",
-  description: `联系襄味牛面客服：微信 ${site.contact.wechat}，电话 ${site.contact.phone}。发货地址 ${site.origin.address}。`,
+  description: `联系襄味牛面客服：微信 ${site.contact.wechat}。发货地址 ${site.origin.address}。`,
   alternates: { canonical: "/contact" },
 };
 
@@ -18,13 +18,6 @@ export default function ContactPage() {
       v: site.contact.wechat,
       d: "最快的方式。发商品链接或问题过去，直接对接襄阳本地客服。",
       action: "复制微信号",
-    },
-    {
-      i: "phone" as const,
-      t: "客服电话",
-      v: site.contact.phone,
-      d: "下单后 30 分钟内会来电确认，售后问题也打这个号。",
-      action: "拨打电话",
     },
     {
       i: "users" as const,

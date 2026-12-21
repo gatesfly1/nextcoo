@@ -165,7 +165,7 @@ export function ShareCard({
         <div className="sc-foot-line">
           {slogan}
           <br />
-          客服电话 {site.contact.phone} · {site.contact.serviceHours}
+          客服微信 {site.contact.wechat} · {site.contact.serviceHours}
         </div>
       </div>
 

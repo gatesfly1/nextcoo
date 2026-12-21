@@ -169,7 +169,6 @@ export default function OrderGuidePage() {
             <dl className="divide-y divide-ink-line border-y border-ink-line">
               {[
                 ["客服微信", "盖茨飞（扫码添加）"],
-                ["客服电话", site.contact.phone],
                 ["在线时间", site.contact.serviceHours],
                 ["发货仓", site.origin.address],
                 ["运费规则", `单笔满 ${shippingPolicy.freeShippingThreshold} 元免运费，未满收取 ${shippingPolicy.baseShippingFee} 元`],

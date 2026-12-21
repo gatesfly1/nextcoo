@@ -38,7 +38,7 @@ export function OrganizationJsonLd() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: site.contact.phone,
+        ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
         contactType: "customer service",
         areaServed: "CN",
         availableLanguage: ["zh-CN"],
@@ -77,7 +77,7 @@ export function LocalBusinessJsonLd() {
     name: site.name,
     image: `${site.url}/og-image.png`,
     url: site.url,
-    telephone: site.contact.phone,
+    ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
     priceRange: "¥19 - ¥298",
     parentOrganization: { "@id": `${site.url}/#organization` },
     address: {

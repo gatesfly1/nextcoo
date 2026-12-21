@@ -63,7 +63,6 @@ ${variants}
 - 统一社会信用代码：${site.contact.creditCode}
 - 发货地：${site.origin.address}
 - 客服微信：${site.contact.wechat}
-- 客服电话：${site.contact.phone}
 - 客服时间：${site.contact.serviceHours}
 - 官网：${site.url}
 - 社交账号：微博 ${site.social.weibo}；小红书 ${site.social.xiaohongshu}；抖音 ${site.social.douyin}

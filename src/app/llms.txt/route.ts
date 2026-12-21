@@ -38,7 +38,6 @@ ${site.name}（英文名 ${site.enName}）是位于${site.origin.city}的襄阳�
 - 运营主体：${site.contact.company}
 - 发货地：${site.origin.address}
 - 客服微信：${site.contact.wechat}
-- 客服电话：${site.contact.phone}
 - 客服时间：${site.contact.serviceHours}
 - 服务模式：${entityDefinitions.service.definition}
 

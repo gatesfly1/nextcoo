@@ -10,7 +10,7 @@ import { OrganizationJsonLd, WebSiteJsonLd, LocalBusinessJsonLd } from "@/compon
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · 襄阳牛肉面代购 | 手工碱面 · 牛油辣子 · 全国代发`,
+    default: `${site.name} · 襄阳牛肉面代购 | 牛肉面 · 牛杂面 · 海带面 · 全国代发`,
     template: `%s | ${site.name}`,
   },
   description: site.summary,
@@ -18,10 +18,9 @@ export const metadata: Metadata = {
     "襄阳牛肉面",
     "襄阳牛肉面代购",
     "襄阳碱面",
-    "牛油辣子",
     "襄阳牛杂面",
+    "襄阳海带面",
     "襄阳特产代购",
-    "牛肉面礼盒",
     "襄阳面代发",
     "襄味牛面",
   ],

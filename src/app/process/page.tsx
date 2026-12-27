@@ -10,7 +10,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   title: "代购流程 | 襄阳牛肉面代购如何下单与配送",
   description:
-    "襄阳牛肉面代购的完整流程：产地直采、当天压制封装、按单分装出库、省内次日达与全国48小时代发，以及免邮门槛、破损包赔与开票规则。",
+    "襄阳牛肉面代购的完整流程：下单生成小票、扫码联系客服、产地生产分装装箱、省内次日达与全国48小时代发，以及破损包赔与开票规则。",
   alternates: { canonical: "/process" },
 };
 
@@ -23,12 +23,12 @@ export default function ProcessPage() {
     },
     {
       t: "2. 扫码联系客服",
-      d: "扫卡片下方的客服微信二维码（微信名：盖茨飞），把卡片发给客服；客服在 30 分钟内确认收货地址、运费、辣度偏好与支付方式。",
+      d: "扫卡片下方的客服微信二维码（微信名：盖茨飞），把卡片发给客服；客服在 30 分钟内确认收货地址与支付方式。",
       i: "message-circle" as const,
     },
     {
-      t: "3. 产地现做现装",
-      d: "襄阳本地作坊按单压制碱面、现熬辣油、当日分装；现煮面由合作小面馆现做，汤面分离打包。",
+      t: "3. 产地生产装箱",
+      d: "工厂按 3 盒一箱的出厂规格压制碱面、熬制牛油包、分装配料，当日装箱贴单发出。",
       i: "layers" as const,
     },
     {
@@ -58,7 +58,7 @@ export default function ProcessPage() {
             从下单到吃上，五步
           </h1>
           <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.9] text-ink-soft">
-            我们不做「先卖后压」，所有面体都在你下单之后的当天压制、封装、出库。
+            三款面品都由具备 SC 食品生产许可的襄阳本地工厂生产，每批次留样可追溯，出厂前提供第三方检测报告。
           </p>
         </div>
       </section>
@@ -101,7 +101,7 @@ export default function ProcessPage() {
         </h2>
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-left text-[0.875rem]">
-            <caption className="sr-only">襄阳牛肉面代购的配送范围、时效、运费与生鲜限制规则</caption>
+            <caption className="sr-only">襄阳牛肉面代购的配送范围、时效与配送限制规则</caption>
             <thead>
               <tr>
                 <th scope="col" className="border-b-2 border-ink pb-3 pr-4 font-display text-base">
@@ -116,8 +116,7 @@ export default function ProcessPage() {
               {[
                 ["湖北省内时效", shippingPolicy.hubei],
                 ["全国时效", shippingPolicy.national],
-                ["免邮门槛", `单笔订单满 ${shippingPolicy.freeShippingThreshold} 元免运费，未满收取 ${shippingPolicy.baseShippingFee} 元基础运费`],
-                ["生鲜与现煮限制", shippingPolicy.coldChain],
+                ["配送限制", shippingPolicy.coldChain],
                 ["不可达地区", shippingPolicy.excluded],
                 ["破损处理", "签收后 24 小时内拍照反馈，直接补发或全额退款，无需寄回"],
                 ["售后期限", "7 天内非质量问题可申请退换，食品类需保持未拆封"],

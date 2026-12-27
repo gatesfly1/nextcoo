@@ -32,7 +32,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
                   </span>
                 </span>
                 <span
-                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-[background-color,border-color,color,transform] duration-300 ease-out group-hover:scale-105 ${
+                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-[background-color,border-color,color] duration-300 ease-out ${
                     expanded
                       ? "border-lacquer bg-lacquer text-paper-card"
                       : "border-ink/30 text-ink-soft group-hover:border-ink/60 group-hover:text-ink"

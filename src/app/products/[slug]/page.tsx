@@ -22,7 +22,7 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return { title: "商品不存在" };
 
-  const desc = `${product.short} ${product.origin}发货，单笔满${shippingPolicy.freeShippingThreshold}元免运费。`;
+  const desc = `${product.short} ${product.origin}发货。`;
 
   return {
     title: `${product.name} - 襄阳牛肉面代购`,
@@ -77,9 +77,7 @@ export default async function ProductPage({
     },
     {
       question: `${product.name} 发货到哪些地方？`,
-      answer: product.nationwide
-        ? `${product.name} 为常温商品，全国大部分地区可发。${shippingPolicy.national}。`
-        : `${product.name} 为鲜品/现煮商品，仅限湖北省内配送：${shippingPolicy.hubei}。`,
+      answer: `${product.name} 为常温商品，全国大部分地区可发。${shippingPolicy.national}。`,
       category: "物流" as const,
     },
     {
@@ -143,7 +141,7 @@ export default async function ProductPage({
         <div className="grid gap-px overflow-hidden rounded-lg border border-ink-line bg-ink-line sm:grid-cols-2 lg:grid-cols-4">
           {[
             { i: "truck", t: "发货时效", d: shippingPolicy.hubei },
-            { i: "shield", t: "破损包赔", d: "汤包破漏、玻璃瓶碎裂，24 小时内拍照即补发或全额退款。" },
+            { i: "shield", t: "破损包赔", d: "包装破袋或配料包破损，24 小时内拍照即补发或全额退款。" },
             { i: "award", t: "资质可查", d: "SC 食品生产许可随箱附带，每批次留样可追溯。" },
             {
               i: "message-circle",

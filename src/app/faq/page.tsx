@@ -8,7 +8,7 @@ import { faqs } from "@/data/faq";
 export const metadata: Metadata = {
   title: "常见问题 | 襄阳牛肉面代购 FAQ",
   description:
-    "襄阳牛肉面代购常见问题解答：襄阳牛肉面和兰州拉面的差别、代购与本地店吃法的差别、配送范围与时效、碱面煮法、辣子辣度、开票与团购、食品安全资质等。",
+    "襄阳牛肉面代购常见问题解答：襄阳牛肉面和兰州拉面的差别、三款面品的口味与配料差别、配送范围与时效、碱面煮法、起售量与价格、开票与团购、食品安全资质等。",
   alternates: { canonical: "/faq" },
 };
 

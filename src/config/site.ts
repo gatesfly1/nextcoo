@@ -7,10 +7,10 @@ export const site = {
   /** 站点名称（品牌名） */
   name: "襄味牛面",
   /** 站点副标题 / Slogan */
-  slogan: "襄阳手作碱面 · 牛油骨汤 · 代购全国送达",
+  slogan: "襄阳牛肉面 · 牛杂面 · 海带面 · 代购全国送达",
   /** 品牌一句话简介，用于 SEO description 与 GEO 事实陈述 */
   summary:
-    "襄味牛面是一家专注襄阳牛肉面（湖北襄阳传统牛油碱面）的代购与零售品牌，产地直采襄阳本地手工碱面、三年老汤牛油与卤牛肉，提供常温代发全国、省内次日达的代购服务。",
+    "襄味牛面是一家专注襄阳牛肉面（湖北襄阳传统牛油碱面）的代购与零售品牌，在售襄阳牛肉面、襄阳牛杂面与襄阳海带面三款成品面品，提供常温代发全国、省内次日达的代购服务。",
   /** 英文名，用于 URL / OG / 英文 SEO */
   enName: "XiangWei Noodle House",
   /** 用于 og:site_name / logo alt */
@@ -52,6 +52,7 @@ export const site = {
 
 export const navigation = [
   { href: "/products", label: "全部商品", en: "Products" },
+  { href: "/stores", label: "代购店铺", en: "Stores" },
   { href: "/xiangyang-noodle", label: "襄阳牛肉面全解", en: "Guide" },
   { href: "/process", label: "代购流程", en: "How it works" },
   { href: "/about", label: "关于襄味", en: "About" },
@@ -65,13 +66,9 @@ export const shippingPolicy = {
   hubei: "湖北省内订单 16:00 前付款当日发出，省内次日达（襄阳/武汉等地最快 24 小时）",
   /** 全国时效 */
   national: "全国其他地区常温商品 48 小时内发出，偏远地区（新疆、西藏、内蒙古部分区县）顺延 2-3 天",
-  /** 免邮门槛 */
-  freeShippingThreshold: 99,
-  /** 基础运费 */
-  baseShippingFee: 8,
-  /** 生鲜/现煮商品是否可发 */
+  /** 配送限制 */
   coldChain:
-    "常温代发商品（碱面、辣子、汤底、礼盒）全国可发；鲜牛肉与现煮面仅限湖北省内，节假日暂停鲜品发货。",
+    "三款面品均为常温代发，常温全国可发；湖北省内 16:00 前付款当日发出。",
   /** 不配送地区 */
   excluded:
     "港澳台及部分偏远地区暂不发货，下单前可联系客服确认。",
@@ -82,7 +79,7 @@ export const promises = [
   {
     icon: "package",
     title: "产地直采",
-    desc: "不经过第三方批发，襄阳本地作坊直供，面体当天压制、当天封装。",
+    desc: "不经过第三方批发，襄阳本地工厂直供，碱面当天压制、当天封装。",
   },
   {
     icon: "shield",
@@ -97,7 +94,7 @@ export const promises = [
   {
     icon: "refresh",
     title: "破损包赔",
-    desc: "汤包与玻璃瓶破漏、漏气直接赔付，补发或全额退款，不需寄回。",
+    desc: "包装破袋、漏气或配料包破损直接赔付，补发或全额退款，不需寄回。",
   },
 ] as const;
 

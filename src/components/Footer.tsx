@@ -105,10 +105,6 @@ export function Footer() {
           <h3 className="font-display text-sm font-bold text-paper">配送与政策</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-paper/60">
             <li>{shippingPolicy.hubei}</li>
-            <li>
-              单笔满 {shippingPolicy.freeShippingThreshold} 元免运费，未满{" "}
-              {shippingPolicy.baseShippingFee} 元
-            </li>
             <li>{shippingPolicy.excluded}</li>
           </ul>
           <Link

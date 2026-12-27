@@ -36,9 +36,6 @@ export function CartPage() {
     );
   }
 
-  const shipping =
-    subtotal >= shippingPolicy.freeShippingThreshold ? 0 : shippingPolicy.baseShippingFee;
-
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 lg:py-16">
       <nav aria-label="面包屑" className="text-[0.75rem] text-ink-mute">
@@ -80,7 +77,8 @@ export function CartPage() {
                     <div className="flex items-center rounded-xs border border-ink-line">
                       <button
                         onClick={() => setQty(item.slug, item.variantId, item.qty - 1)}
-                        className="grid h-9 w-9 place-items-center transition-colors hover:bg-paper-deep"
+                        disabled={item.qty <= (item.minQty ?? 1)}
+                        className="grid h-9 w-9 place-items-center transition-colors hover:bg-paper-deep disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                         aria-label="减少数量"
                       >
                         <Icon name="minus" width={14} height={14} />
@@ -124,16 +122,10 @@ export function CartPage() {
                 <dt className="text-ink-soft">商品小计</dt>
                 <dd className="font-latin">{formatPrice(subtotal)}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-ink-soft">运费</dt>
-                <dd className="font-latin">
-                  {shipping === 0 ? <span className="text-scallion">免运费</span> : formatPrice(shipping)}
-                </dd>
-              </div>
               <div className="flex items-baseline justify-between border-t border-ink-line pt-3">
                 <dt className="font-display text-base font-bold">合计</dt>
                 <dd className="font-latin text-2xl text-lacquer">
-                  {formatPrice(subtotal + shipping)}
+                  {formatPrice(subtotal)}
                 </dd>
               </div>
             </dl>
@@ -142,7 +134,6 @@ export function CartPage() {
               生成下单卡片
             </button>
             <p className="mt-4 text-[0.72rem] leading-relaxed text-ink-mute">
-              单笔满 {shippingPolicy.freeShippingThreshold} 元免运费。
               {shippingPolicy.hubei}
             </p>
           </div>

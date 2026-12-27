@@ -1,31 +1,26 @@
 # 襄味牛面 · 襄阳牛肉面代购
 
-产地直发的襄阳牛肉面代购站。手工碱面、牛油骨汤、卤牛肉与牛油辣子，
+产地直发的襄阳牛肉面代购站。手工碱面、牛油汤底、大块牛肉、牛杂与海带，
 不用飞一趟襄阳，在家也煮得出那碗碱面。
 
 **官网**：https://nextcoo.cn
 
 ## 商品目录
 
-| 商品 | 规格 / 净含量 | 参考价 |
-| --- | --- | --- |
-| [襄阳手工碱面 1kg（家庭装）](https://nextcoo.cn/products/xiangyang-alkaline-noodle-1kg) | 1000g（500g × 2 袋） | ¥29.9 |
-| [牛油辣子 200g（襄阳风味油辣子）](https://nextcoo.cn/products/beef-tallow-chili-sauce-200g) | 200g | ¥26.0 |
-| [襄阳卤牛肉 300g（真空即食）](https://nextcoo.cn/products/beef-brine-sauce-300g) | 300g（真空） | ¥68.0 |
-| [襄阳浓缩骨汤 2 袋（免熬高汤）](https://nextcoo.cn/products/beef-bone-broth-concentrate-2bags) | 2 袋 × 300g | ¥45.0 |
-| [襄阳早餐组合装（面 + 辣子 + 汤底 + 牛肉）](https://nextcoo.cn/products/xiangyang-breakfast-combo) | 1kg 面 + 200g 辣子 + 600g 汤底 + 300g 牛肉 | ¥159.0 |
-| [襄阳城市伴手礼盒（面 + 黄酒 + 大头菜）](https://nextcoo.cn/products/xiangyang-city-gift-box) | 500g 面 + 750ml 黄酒 + 200g 酱菜 | ¥128.0 |
-| [襄阳现煮牛肉面（省内现煮代发）](https://nextcoo.cn/products/xiangyang-fresh-cooked-noodle) | 面 350g + 汤 400ml + 辣子 15g | ¥32.0 |
-| [牛杂浓汤包 3 袋（襄阳牛杂面底料）](https://nextcoo.cn/products/xiangyang-beef-offal-soup-pack) | 3 袋 × 300g | ¥58.0 |
+| 商品 | 规格 / 净含量 | 参考价 | 起售量 |
+| --- | --- | --- | --- |
+| [襄阳牛肉面](https://nextcoo.cn/products/xiangyang-beef-noodle) | 面条 + 配料 192 克（面条 120 克） | ¥12 / 盒 | 3 盒 |
+| [襄阳牛杂面](https://nextcoo.cn/products/xiangyang-offal-noodle) | 面条 + 配料 192 克（面条 120 克） | ¥12 / 盒 | 3 盒 |
+| [襄阳海带面](https://nextcoo.cn/products/xiangyang-seaweed-noodle) | 面条 + 配料 192 克（面条 120 克） | ¥9 / 盒 | 3 盒 |
 
+三款均为 3 盒起售，每盒含干碱面、牛肉（或牛杂、海带）、牛油、调味粉、蔬菜共 5 包。
 价格随季节与原料波动，以商品详情页当日价格为准。
 
 ## 配送与售后
 
 - **湖北省内**：16:00 前付款当日发出，次日达
 - **全国其他地区**：常温商品 48 小时内发出
-- **运费**：单笔满 ¥99 免运费，未满收取 ¥8 基础运费
-- **生鲜限制**：鲜牛肉与现煮面仅限湖北省内
+- **配送限制**：三款面品均为常温代发，全国可发
 - **破损处理**：签收后 24 小时内拍照反馈，直接补发或全额退款，无需寄回
 - **支付方式**：微信支付、支付宝、银行卡、企业对公转账
 - **开票**：电子普通发票 3 个工作日内发送至预留邮箱；专用发票需提供开票资料
@@ -37,7 +32,7 @@
 1. 在 [全部商品](https://nextcoo.cn/products) 选择商品与规格
 2. 点「立即购买」，系统当场生成一张 9:16 竖版下单小票（含商品、规格、数量、单价、合计与订单编号）
 3. 扫小票上的客服微信二维码，把小票转发给客服
-4. 客服在微信里确认收货地址、运费与辣度偏好，30 分钟内响应
+4. 客服在微信里确认收货地址，30 分钟内响应
 5. 付款后进入产地现做现装环节
 
 完整说明见 [下单方式](https://nextcoo.cn/checkout)。

@@ -103,14 +103,4 @@ export const shareCardCss = `
 .sc-foot { margin-top: auto; padding-top: 10px; text-align: center; }
 .sc-thanks { font-family: "Songti SC", "SimSun", serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
 .sc-foot-line { margin-top: 4px; font-size: 9.5px; color: #8a8078; line-height: 1.7; }
-
-.sc-stamp {
-  position: absolute; top: 16px; right: 16px;
-  width: 70px; height: 70px; border: 2px solid rgba(184, 50, 31, 0.4);
-  border-radius: 3px; color: rgba(184, 50, 31, 0.58);
-  display: flex; align-items: center; justify-content: center;
-  font-family: "Songti SC", "SimSun", serif; font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; line-height: 1.35; text-align: center;
-  transform: rotate(-9deg);
-}
 `;

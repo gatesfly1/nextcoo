@@ -13,7 +13,8 @@ import { shippingPolicy } from "@/config/site";
 export function ProductDetail({ product }: { product: Product }) {
   const { add } = useCart();
   const [variantId, setVariantId] = useState(product.variants[0].id);
-  const [qty, setQty] = useState(1);
+  const minQty = product.minOrderQuantity ?? 1;
+  const [qty, setQty] = useState(minQty);
   const [added, setAdded] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
 
@@ -32,6 +33,7 @@ export function ProductDetail({ product }: { product: Product }) {
         price: variant.price,
         nationwide: product.nationwide,
         image: product.image,
+        minQty,
       },
       qty
     );
@@ -59,7 +61,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   width={720}
                   height={720}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full max-w-[460px] rounded-md object-cover"
+                  className="w-full max-w-[460px] rounded-md object-cover object-top"
                   priority
                 />
               ) : (
@@ -180,17 +182,23 @@ export function ProductDetail({ product }: { product: Product }) {
               )}
             </div>
             <p className="mt-2 text-[0.78rem] text-ink-mute">
-              {product.unit} · {currentNetContent} · 单笔满{" "}
-              {shippingPolicy.freeShippingThreshold} 元免运费
+              {product.unit} · {currentNetContent}
             </p>
+            {minQty > 1 && (
+              <p className="mt-2 flex items-center gap-1.5 text-[0.78rem] text-lacquer">
+                <Icon name="info" width={13} height={13} />
+                {minQty} 盒起售，下单即发 {minQty} 盒
+              </p>
+            )}
           </div>
 
           {/* 数量 + 加入购物车 */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <div className="flex items-center rounded-sm border border-ink-line">
               <button
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="grid h-11 w-11 place-items-center transition-colors hover:bg-paper-deep"
+                onClick={() => setQty((q) => Math.max(minQty, q - 1))}
+                disabled={qty <= minQty}
+                className="grid h-11 w-11 place-items-center transition-colors hover:bg-paper-deep disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                 aria-label="减少数量"
               >
                 <Icon name="minus" width={15} height={15} />
@@ -255,6 +263,21 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
         </div>
       </div>
+
+      {/* 商品原图详情 */}
+      {product.detailImages?.map((src) => (
+        <section key={src} className="mx-auto mt-10 max-w-3xl">
+          <h2 className="font-display text-base font-bold">商品原图</h2>
+          <Image
+            src={src}
+            alt={`${product.name} 商品详情原图`}
+            width={751}
+            height={1200}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="mt-4 w-full rounded-md border border-ink-line"
+          />
+        </section>
+      ))}
 
       {/* 下单小票：选好规格点「立即购买」直接出票，不填表单 */}
       <ShareCardModal

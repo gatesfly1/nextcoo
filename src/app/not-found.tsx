@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="text-[2rem] font-bold">这碗面暂时没有</h1>
       <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
         你要找的页面不存在，或者已经下架了。
-        不如看看在售的碱面与辣子。
+        不如看看在售的三款面品。
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
         <Link href="/products" className="btn btn-primary">

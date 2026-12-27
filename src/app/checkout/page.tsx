@@ -6,12 +6,12 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { BreadcrumbJsonLd, HowToJsonLd } from "@/components/JsonLd";
 import { products } from "@/data/products";
-import { shippingPolicy, site } from "@/config/site";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "下单方式 | 襄阳牛肉面代购怎么下单、微信下单流程",
   description:
-    "襄阳牛肉面代购的下单方式：选好商品与规格后点「立即购买」，系统直接生成一张带商品清单与二维码的收银小票，扫小票上的二维码添加客服微信，客服确认收货地址、运费与发货时间后付款。",
+    "襄阳牛肉面代购的下单方式：选好商品与规格后点「立即购买」，系统直接生成一张带商品清单与二维码的收银小票，扫小票上的二维码添加客服微信，客服确认收货地址与发货时间后付款。",
   alternates: { canonical: "/checkout" },
   openGraph: {
     title: "下单方式 | 襄阳牛肉面代购",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     t: "选商品与规格",
-    d: "在商品页挑好面体、辣子或礼盒，切换到你要的规格与数量，价格与净含量会同步显示。",
+    d: "在商品页挑好面品与规格，确认起售数量与价格。三款襄阳面均为 3 盒起售，数量低于起售量无法下单。",
     i: "shopping-cart" as const,
   },
   {
@@ -39,7 +39,7 @@ const steps = [
   },
   {
     t: "客服核对清单与地址",
-    d: "客服在微信里跟你确认收货省份与详细地址、运费、辣度偏好，以及是否需要开票。湖北省内 16:00 前确认当日发出。",
+    d: "客服在微信里跟你确认收货省份与详细地址，以及是否需要开票。湖北省内 16:00 前确认当日发出。",
     i: "message-circle" as const,
   },
   {
@@ -51,6 +51,7 @@ const steps = [
 
 /** 卡片样例：用一个真实商品展示卡片长什么样 */
 const sampleProduct = products[0];
+const sampleQty = sampleProduct.minOrderQuantity ?? 1;
 
 export default function OrderGuidePage() {
   const sampleItems = [
@@ -58,11 +59,11 @@ export default function OrderGuidePage() {
       name: sampleProduct.name,
       variantLabel: `${sampleProduct.variants[0].label} · ${sampleProduct.netContent}`,
       price: sampleProduct.variants[0].price,
-      qty: 1,
+      qty: sampleQty,
       image: sampleProduct.image,
     },
   ];
-  const sampleSubtotal = sampleProduct.variants[0].price;
+  const sampleSubtotal = sampleProduct.variants[0].price * sampleQty;
 
   return (
     <>
@@ -131,7 +132,6 @@ export default function OrderGuidePage() {
               <ShareCardPreview
                 items={sampleItems}
                 subtotal={sampleSubtotal}
-                shipping={shippingPolicy.baseShippingFee}
                 wechatName="盖茨飞"
                 slogan={site.slogan}
               />
@@ -171,7 +171,6 @@ export default function OrderGuidePage() {
                 ["客服微信", "盖茨飞（扫码添加）"],
                 ["在线时间", site.contact.serviceHours],
                 ["发货仓", site.origin.address],
-                ["运费规则", `单笔满 ${shippingPolicy.freeShippingThreshold} 元免运费，未满收取 ${shippingPolicy.baseShippingFee} 元`],
                 ["支付方式", "微信支付、支付宝、银行卡、企业对公转账"],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-6 py-3.5">
@@ -181,7 +180,7 @@ export default function OrderGuidePage() {
               ))}
             </dl>
             <p className="mt-6 text-[0.8125rem] leading-relaxed text-ink-mute">
-              扫码后把下单小票转发给客服即可，客服会先核对清单与地址，再和你确认运费与发货时间；确认后付款，我们按小票上的商品备货出库。
+              扫码后把下单小票转发给客服即可，客服会先核对清单与地址，再和你确认发货时间；确认后付款，我们按小票上的商品备货出库。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/products" className="btn btn-primary">
@@ -232,7 +231,7 @@ export default function OrderGuidePage() {
 
       <HowToJsonLd
         name="襄阳牛肉面代购下单方式"
-        description="在襄味牛面选购襄阳牛肉面代购商品后，点「立即购买」生成带二维码的收银小票，扫小票上的二维码添加客服微信，客服确认收货地址、运费与发货时间后付款发货。"
+        description="在襄味牛面选购襄阳牛肉面代购商品后，点「立即购买」生成带二维码的收银小票，扫小票上的二维码添加客服微信，客服确认收货地址与发货时间后付款发货。"
         steps={steps.map((s) => `${s.t}：${s.d}`)}
       />
       <BreadcrumbJsonLd

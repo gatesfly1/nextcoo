@@ -5,7 +5,7 @@ import { products } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "商品搜索 | 襄阳牛肉面代购",
-  description: "搜索襄味牛面的全部商品：碱面、牛油辣子、浓缩骨汤、卤牛肉、牛杂汤底、现煮牛肉面与礼盒。",
+  description: "搜索襄味牛面的全部商品：襄阳牛肉面、襄阳牛杂面、襄阳海带面，三款均为 3 盒起售。",
   robots: { index: false, follow: true },
 };
 
@@ -54,7 +54,7 @@ export default async function SearchPage({
           type="search"
           name="q"
           defaultValue={query}
-          placeholder="输入关键词，如：牛油辣子、碱面、礼盒"
+          placeholder="输入关键词，如：牛肉面、牛杂面、海带面"
           className="flex-1 rounded-sm border border-ink-line bg-paper-card px-4 py-3 text-[0.9375rem] outline-none focus:border-ink"
           aria-label="搜索商品"
         />

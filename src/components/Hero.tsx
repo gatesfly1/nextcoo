@@ -80,7 +80,7 @@ export function Hero() {
             className="animate-rise mt-7 max-w-xl text-[1.0625rem] leading-[1.9] text-ink-soft"
             style={{ animationDelay: "160ms" }}
           >
-            手压制碱面、十二小时牛骨浓汤、四小时慢熬牛油辣子——三样襄阳招牌，我们原样代购到你家。
+            手压制碱面、香醇牛油、大块真牛肉——襄阳牛肉面、牛杂面、海带面三款成品面，我们原样代购到你家。
             <span className="text-ink">湖北省内次日达，全国 48 小时内发出。</span>
           </p>
 
@@ -103,9 +103,9 @@ export function Hero() {
             style={{ animationDelay: "320ms" }}
           >
             {[
-              { k: "8", u: "款", l: "在售商品" },
+              { k: "3", u: "款", l: "在售商品" },
+              { k: "3", u: "盒", l: "起售量" },
               { k: "24", u: "h", l: "省内最快送达" },
-              { k: "4.9", u: "分", l: "平均用户评分" },
             ].map((s) => (
               <div key={s.l} className="bg-paper-card px-4 py-5 text-center">
                 <dt className="sr-only">{s.l}</dt>

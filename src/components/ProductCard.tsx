@@ -14,6 +14,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0];
   const [added, setAdded] = useState(false);
+  const minQty = product.minOrderQuantity ?? 1;
 
   const handleAdd = () => {
     add(
@@ -24,8 +25,10 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         variantLabel: variant.label,
         price: variant.price,
         nationwide: product.nationwide,
+        image: product.image,
+        minQty,
       },
-      1
+      minQty
     );
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
@@ -47,7 +50,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             width={600}
             height={600}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="aspect-square w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
           <>
@@ -73,6 +76,11 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         {product.originalPrice && (
           <span className="absolute right-3 top-3 tag border-ink/25 bg-ink/85 text-paper-card">
             省 {formatPrice(product.originalPrice - product.price)}
+          </span>
+        )}
+        {minQty > 1 && (
+          <span className="absolute bottom-3 left-3 tag border-ink/25 bg-ink/85 text-paper-card">
+            {minQty} 盒起售
           </span>
         )}
       </Link>

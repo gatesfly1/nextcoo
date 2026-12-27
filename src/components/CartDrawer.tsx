@@ -5,18 +5,11 @@ import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { ShareCardModal } from "@/components/ShareCardModal";
 import { formatPrice } from "@/data/products";
-import { shippingPolicy } from "@/config/site";
 import { Icon } from "@/components/Icon";
 
 export function CartDrawer() {
   const { items, open, toggle, setQty, remove, subtotal, count } = useCart();
   const [cardOpen, setCardOpen] = useState(false);
-
-  const freeShippingGap = shippingPolicy.freeShippingThreshold - subtotal;
-  const progress = Math.min(
-    100,
-    (subtotal / shippingPolicy.freeShippingThreshold) * 100
-  );
 
   return (
     <>
@@ -91,7 +84,8 @@ export function CartDrawer() {
                     <div className="flex items-center rounded-xs border border-ink-line">
                       <button
                         onClick={() => setQty(item.slug, item.variantId, item.qty - 1)}
-                        className="grid h-8 w-8 place-items-center transition-colors hover:bg-paper-deep"
+                        disabled={item.qty <= (item.minQty ?? 1)}
+                        className="grid h-8 w-8 place-items-center transition-colors hover:bg-paper-deep disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                         aria-label="减少数量"
                       >
                         <Icon name="minus" width={14} height={14} />
@@ -112,29 +106,6 @@ export function CartDrawer() {
             </ul>
 
             <footer className="border-t border-ink-line px-5 py-4">
-              {/* 免邮进度 */}
-              <div className="mb-4">
-                <p className="text-[0.72rem] text-ink-mute">
-                  {freeShippingGap > 0 ? (
-                    <>
-                      再买{" "}
-                      <span className="font-latin text-lacquer">
-                        {formatPrice(freeShippingGap)}
-                      </span>{" "}
-                      免 {shippingPolicy.freeShippingThreshold} 元运费
-                    </>
-                  ) : (
-                    <span className="text-scallion">已满足免邮门槛，全国包邮</span>
-                  )}
-                </p>
-                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-paper-deep">
-                  <div
-                    className="h-full rounded-full bg-lacquer transition-all duration-500"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-              </div>
-
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-ink-soft">合计</span>
                 <span className="font-latin text-2xl text-lacquer">{formatPrice(subtotal)}</span>

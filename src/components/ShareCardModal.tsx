@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { ShareCardPreview, type ShareCardItem } from "@/components/ShareCard";
 import { CARD_WIDTH, CARD_HEIGHT } from "@/components/shareCardCss";
 import { Icon } from "@/components/Icon";
-import { shippingPolicy, site } from "@/config/site";
+import { site } from "@/config/site";
 
 const CARD_W = CARD_WIDTH;
 const CARD_H = CARD_HEIGHT;
@@ -99,7 +99,6 @@ export function ShareCardModal({
   const [tip, setTip] = useState("");
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const shipping = subtotal >= shippingPolicy.freeShippingThreshold ? 0 : shippingPolicy.baseShippingFee;
 
   // 打开时向服务端要一个订单号，卡片上给客服对单用
   useEffect(() => {
@@ -165,7 +164,7 @@ export function ShareCardModal({
         <div>
           <p className="font-display text-base font-bold">你的下单小票</p>
           <p className="mt-1 text-[0.75rem] text-paper/70">
-            不用填表单——把小票发给客服微信，按清单备货，确认地址与运费后再付款。
+            不用填表单——把小票发给客服微信，按清单备货，确认地址后再付款。
           </p>
         </div>
         <button
@@ -183,7 +182,6 @@ export function ShareCardModal({
             cardRef={cardRef}
             items={items}
             subtotal={subtotal}
-            shipping={shipping}
             orderNo={orderNo}
             createdAt={createdAt}
             wechatName={wechatName}

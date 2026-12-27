@@ -10,6 +10,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
+import { getProduct } from "@/data/products";
 
 export type CartItem = {
   /** 商品 slug */
@@ -24,6 +25,8 @@ export type CartItem = {
   nationwide: boolean;
   /** 商品图（下单卡片上做缩略图） */
   image?: string;
+  /** 最小起订量（件）。缺省为 1 */
+  minQty?: number;
 };
 
 type State = { items: CartItem[]; open: boolean };
@@ -38,19 +41,43 @@ type Action =
 
 const STORAGE_KEY = "xw-cart-v1";
 
+/**
+ * 用当前商品数据校正本地缓存的购物车条目：
+ * 规格文案、价格与起售量以商品数据为准，避免旧缓存残留历史文案。
+ */
+function syncItems(items: CartItem[]): CartItem[] {
+  return items.map((i) => {
+    const product = getProduct(i.slug);
+    if (!product) return i;
+    const variant = product.variants.find((v) => v.id === i.variantId);
+    const minQty = product.minOrderQuantity ?? 1;
+    return {
+      ...i,
+      name: product.name,
+      variantLabel: variant?.label ?? i.variantLabel,
+      price: variant?.price ?? product.price,
+      nationwide: product.nationwide,
+      image: product.image ?? i.image,
+      minQty,
+      qty: Math.max(minQty, Math.min(99, i.qty)),
+    };
+  });
+}
+
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "add": {
       const existing = state.items.find(
         (i) => i.slug === action.item.slug && i.variantId === action.item.variantId
       );
+      const minQty = action.item.minQty ?? 1;
       const items = existing
         ? state.items.map((i) =>
             i.slug === action.item.slug && i.variantId === action.item.variantId
-              ? { ...i, qty: Math.min(99, i.qty + (action.qty ?? 1)) }
+              ? { ...i, qty: Math.min(99, i.qty + (action.qty ?? minQty)) }
               : i
           )
-        : [...state.items, { ...action.item, qty: action.qty ?? 1 }];
+        : [...state.items, { ...action.item, qty: Math.max(minQty, action.qty ?? minQty) }];
       return { ...state, items, open: true };
     }
     case "remove":
@@ -64,11 +91,13 @@ function reducer(state: State, action: Action): State {
       return {
         ...state,
         items: state.items
-          .map((i) =>
-            i.slug === action.slug && i.variantId === action.variantId
-              ? { ...i, qty: Math.max(0, Math.min(99, action.qty)) }
-              : i
-          )
+          .map((i) => {
+            if (i.slug !== action.slug || i.variantId !== action.variantId) return i;
+            const minQty = i.minQty ?? 1;
+            // 减到 0 视为移除；否则不低于起订量
+            if (action.qty <= 0) return { ...i, qty: 0 };
+            return { ...i, qty: Math.max(minQty, Math.min(99, action.qty)) };
+          })
           .filter((i) => i.qty > 0),
       };
     case "clear":
@@ -119,7 +148,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       try {
         const parsed = JSON.parse(raw) as CartItem[];
         if (Array.isArray(parsed)) {
-          dispatch({ type: "hydrate", items: parsed });
+          dispatch({ type: "hydrate", items: syncItems(parsed) });
         }
       } catch {
         /* 忽略损坏的本地数据 */
@@ -148,7 +177,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (e.key !== STORAGE_KEY) return;
       try {
         const parsed = e.newValue ? (JSON.parse(e.newValue) as CartItem[]) : [];
-        dispatch({ type: "hydrate", items: Array.isArray(parsed) ? parsed : [] });
+        dispatch({ type: "hydrate", items: Array.isArray(parsed) ? syncItems(parsed) : [] });
       } catch {
         /* 忽略损坏数据 */
       }

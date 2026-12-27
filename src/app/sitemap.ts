@@ -9,6 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${site.url}/products`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     {
+      url: `${site.url}/stores`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${site.url}/xiangyang-noodle`,
       lastModified: now,
       changeFrequency: "weekly",

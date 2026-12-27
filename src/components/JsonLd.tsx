@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { faqs } from "@/data/faq";
 import { products } from "@/data/products";
+import { stores } from "@/data/stores";
 
 /**
  * JSON-LD 结构化数据组件
@@ -53,9 +54,9 @@ export function OrganizationJsonLd() {
     vatID: site.contact.creditCode,
     knowsAbout: [
       "襄阳牛肉面",
+      "襄阳牛杂面",
+      "襄阳海带面",
       "襄阳碱面",
-      "牛油辣子",
-      "牛骨浓汤",
       "产地代购",
       "食品代发货",
     ],
@@ -78,7 +79,7 @@ export function LocalBusinessJsonLd() {
     image: `${site.url}/og-image.png`,
     url: site.url,
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
-    priceRange: "¥19 - ¥298",
+    priceRange: "¥9 - ¥12",
     parentOrganization: { "@id": `${site.url}/#organization` },
     address: {
       "@type": "PostalAddress",
@@ -218,6 +219,16 @@ export function ProductJsonLd({ slug }: { slug: string }) {
       url: `${site.url}/products/${product.slug}`,
       seller: { "@id": `${site.url}/#organization` },
       itemCondition: "https://schema.org/NewCondition",
+      ...(product.minOrderQuantity && product.minOrderQuantity > 1
+        ? {
+            eligibleQuantity: {
+              "@type": "QuantitativeValue",
+              name: "最小起订量",
+              minValue: product.minOrderQuantity,
+              unitCode: "C62",
+            },
+          }
+        : {}),
       weight: {
         "@type": "QuantitativeValue",
         name: "净含量",
@@ -225,11 +236,6 @@ export function ProductJsonLd({ slug }: { slug: string }) {
       },
       shippingDetails: {
         "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "8",
-          currency: "CNY",
-        },
         shippingDestination: {
           "@type": "DefinedRegion",
           addressCountry: "CN",
@@ -319,6 +325,35 @@ export function BreadcrumbJsonLd({
       position: i + 1,
       name: item.name,
       item: item.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function StoreListJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${site.url}/stores#storelist`,
+    name: "襄味牛面代购店铺",
+    numberOfItems: stores.length,
+    itemListElement: stores.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${site.url}/stores`,
+      name: s.name,
+      item: {
+        "@type": "FoodEstablishment",
+        name: s.name,
+        description: s.short,
+        servesCuisine: "襄阳牛肉面",
+      },
     })),
   };
 

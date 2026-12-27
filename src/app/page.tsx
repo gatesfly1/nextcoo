@@ -14,14 +14,14 @@ import { entityDefinitions, keyFacts } from "@/data/geo";
 import { FaqJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "襄阳牛肉面代购 | 手工碱面·牛油辣子·全国代发",
+  title: "襄阳牛肉面代购 | 牛肉面·牛杂面·海带面·全国代发",
   description:
-    "襄味牛面专注襄阳牛肉面代购：手工压制碱面、12小时牛骨浓汤、4小时慢熬牛油辣子、卤牛肉。湖北省内次日达，全国48小时内发出，满99元免运费。",
+    "襄味牛面专注襄阳牛肉面代购：襄阳牛肉面 12 元、襄阳牛杂面 12 元、襄阳海带面 9 元，三款均为 3 盒起售。湖北省内次日达，全国48小时内发出。",
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
-  const featured = getFeatured(4);
+  const featured = getFeatured(3);
 
   return (
     <>
@@ -38,16 +38,16 @@ export default function Home() {
               这一车最常被买走的东西
             </h2>
             <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
-              从一张订单里我们统计出的高频组合。第一次买襄阳牛肉面的人，通常从下面四件里挑。
+              三款襄阳面，分别是牛肉、牛杂与海带三种口味。都是 3 盒起售，拆开煮十分钟就能端上桌。
             </p>
           </div>
           <Link href="/products" className="btn btn-ghost">
-            查看全部 8 款
+            查看全部 3 款
             <Icon name="arrow-right" width={16} height={16} />
           </Link>
         </div>
 
-        <div className="stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => (
             <ProductCard key={p.slug} product={p} index={i} />
           ))}
@@ -65,7 +65,7 @@ export default function Home() {
               一碗面要经过这六道工序
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-soft">
-              我们不做半成品。所有面体在襄阳本地作坊当天压制当天封装，汤底与辣子按古法时间熬制，这是「像不像襄阳」的关键。
+              我们只做成品面。碱面由工厂当天压制当天封装，牛油包文火慢熬，配料独立分装，这是「像不像襄阳」的关键。
             </p>
           </div>
           <div className="mt-12">
@@ -217,7 +217,7 @@ export default function Home() {
             别再刷到一半饿了才想起来
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">
-            一份面、一勺辣子、一盒骨汤，加班回家十分钟就能端上正宗的襄阳味道。
+            3 盒起售，拆开加水煮十分钟，加班回家就能端上正宗的襄阳味道。
             客服微信 {site.contact.wechat}，{site.contact.serviceHours} 在线。
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">

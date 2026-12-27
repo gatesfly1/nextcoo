@@ -19,7 +19,6 @@ export type ShareCardItem = {
 export type ShareCardProps = {
   items: ShareCardItem[];
   subtotal: number;
-  shipping: number;
   /** 订单编号，由 /api/orders 生成 */
   orderNo?: string;
   /** 卡片生成时间 */
@@ -53,16 +52,15 @@ function formatDate(iso?: string) {
 export function ShareCard({
   items,
   subtotal,
-  shipping,
   orderNo,
   createdAt,
   qr = "/img/wechat-qr.png",
   wechatName = "客服微信",
-  slogan = "襄阳手作碱面 · 牛油骨汤 · 代购全国送达",
+  slogan = "襄阳牛肉面 · 牛杂面 · 海带面 · 代购全国送达",
 }: ShareCardProps) {
   const shown = items.slice(0, MAX_ROWS);
   const rest = items.length - shown.length;
-  const total = subtotal + shipping;
+  const total = subtotal;
   const totalQty = items.reduce((s, i) => s + i.qty, 0);
 
   return (
@@ -133,10 +131,6 @@ export function ShareCard({
         <span className="sc-sum-k">商品小计</span>
         <span className="sc-mono">{formatPrice(subtotal)}</span>
       </div>
-      <div className="sc-sum">
-        <span className="sc-sum-k">运费</span>
-        <span className="sc-mono">{shipping === 0 ? "免运费" : formatPrice(shipping)}</span>
-      </div>
       <div className="sc-sum-total">
         <span className="k">合计</span>
         <span className="v sc-mono">{formatPrice(total)}</span>
@@ -154,7 +148,7 @@ export function ShareCard({
         <div className="sc-qr-note">
           把这张小票发给客服，我们按清单备货；
           <br />
-          客服确认收货地址、运费与发货时间后，再由你完成付款。
+          客服确认收货地址与发货时间后，再由你完成付款。
         </div>
       </div>
 
@@ -167,12 +161,6 @@ export function ShareCard({
           <br />
           客服微信 {site.contact.wechat} · {site.contact.serviceHours}
         </div>
-      </div>
-
-      <div className="sc-stamp">
-        襄阳
-        <br />
-        产地直发
       </div>
     </div>
   );

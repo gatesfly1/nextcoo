@@ -7,9 +7,9 @@ import { products, categories } from "@/data/products";
 import { shippingPolicy } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "全部商品 | 襄阳牛肉面代购 · 碱面/辣子/骨汤/礼盒",
+  title: "全部商品 | 襄阳牛肉面代购 · 牛肉面/牛杂面/海带面",
   description:
-    "襄味牛面全部在售商品：手工碱面、牛油辣子、浓缩牛骨汤、卤牛肉、牛杂汤底、现煮牛肉面与襄阳城市伴手礼礼盒。常温全国代发，湖北省内次日达。",
+    "襄味牛面全部在售商品：襄阳牛肉面 12 元、襄阳牛杂面 12 元、襄阳海带面 9 元。三款均为 3 盒起售，面条 + 配料 192 克，常温全国代发，湖北省内次日达。",
   alternates: { canonical: "/products" },
 };
 
@@ -35,8 +35,8 @@ export default function ProductsPage() {
           </nav>
           <h1 className="mt-4 text-[2rem] font-bold sm:text-[2.5rem]">全部商品</h1>
           <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-soft">
-            共 {products.length} 款在售商品，覆盖面体、汤底、辣油、卤味与礼盒五类。
-            常温商品全国可发，现煮牛肉面仅限湖北省内。
+            共 {products.length} 款在售商品：襄阳牛肉面、襄阳牛杂面与襄阳海带面。
+            三款均为 3 盒起售，面条 + 配料 192 克，常温全国可发。
           </p>
 
           {/* 分类标签（同时作为站内锚点导航） */}
@@ -61,10 +61,6 @@ export default function ProductsPage() {
             <span className="flex items-center gap-1.5">
               <Icon name="truck" width={14} height={14} className="text-lacquer" />
               {shippingPolicy.hubei}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Icon name="credit" width={14} height={14} className="text-lacquer" />
-              满 {shippingPolicy.freeShippingThreshold} 元免运费
             </span>
             <span className="flex items-center gap-1.5">
               <Icon name="shield" width={14} height={14} className="text-lacquer" />

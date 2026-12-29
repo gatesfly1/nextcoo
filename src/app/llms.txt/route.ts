@@ -105,6 +105,10 @@ ${faqLines}
 - ${entityDefinitions.place.term}：${entityDefinitions.place.definition}
 - ${entityDefinitions.service.term}：${entityDefinitions.service.definition}
 
+## 牛肉面百科
+
+- [百科首页](${site.url}/wiki)：按主题浏览全部词条，每条标注来源与核验日期
+
 ## 更多页面
 
 - [完整内容版（llms-full.txt）](${site.url}/llms-full.txt)：包含全部商品规格、完整工艺、对比表与逐条问答的全文，适合需要深度上下文时一次性读取

@@ -3,6 +3,8 @@ import { faqs } from "@/data/faq";
 import { products } from "@/data/products";
 import { stores } from "@/data/stores";
 import { facts } from "@/content/facts";
+import { sources } from "@/content/sources";
+import { getTerm, terms } from "@/content/terms";
 
 /** 客服时间从事实层读取，结构化数据与页面文案保持同一口径 */
 const serviceHours = (() => {
@@ -374,6 +376,127 @@ export function ItemListJsonLd() {
       position: i + 1,
       url: `${site.url}/products/${p.slug}`,
       name: p.name,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** 词条集合：把 /wiki 下的全部词条声明为一个 DefinedTermSet */
+export function DefinedTermSetJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": `${site.url}/wiki#termset`,
+    name: "襄阳牛肉面百科",
+    description:
+      "襄阳牛肉面的可核验词条库，每条词条标注来源与核验日期。",
+    url: `${site.url}/wiki`,
+    publisher: { "@id": `${site.url}/#organization` },
+    hasDefinedTerm: terms.map((t) => ({
+      "@type": "DefinedTerm",
+      "@id": `${site.url}/wiki/${t.slug}#term`,
+      name: t.title,
+      url: `${site.url}/wiki/${t.slug}`,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** 词条：DefinedTerm，声明实体身份与别名 */
+export function DefinedTermJsonLd({ slug }: { slug: string }) {
+  const term = getTerm(slug);
+  if (!term) return null;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "@id": `${site.url}/wiki/${term.slug}#term`,
+    name: term.title,
+    alternateName: term.aliases,
+    description: term.summary,
+    termCategory: term.type,
+    url: `${site.url}/wiki/${term.slug}`,
+    inDefinedTermSet: { "@id": `${site.url}/wiki#termset` },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** 词条正文：Article，声明出处（citation）与修订时间 */
+export function ArticleJsonLd({ slug }: { slug: string }) {
+  const term = getTerm(slug);
+  if (!term) return null;
+
+  const sourceIds = [
+    ...new Set([term.sourceId, ...term.sections.flatMap((s) => s.sourceIds ?? [])]),
+  ];
+  const revisions = [...term.revisions].sort((a, b) => a.date.localeCompare(b.date));
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${site.url}/wiki/${term.slug}#article`,
+    headline: term.title,
+    description: term.summary,
+    url: `${site.url}/wiki/${term.slug}`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/wiki/${term.slug}` },
+    inLanguage: "zh-CN",
+    datePublished: revisions[0]?.date ?? term.revisions[0]?.date,
+    dateModified: revisions[revisions.length - 1]?.date ?? term.revisions[0]?.date,
+    author: { "@id": `${site.url}/#organization` },
+    publisher: { "@id": `${site.url}/#organization` },
+    about: { "@id": `${site.url}/wiki/${term.slug}#term` },
+    isPartOf: { "@id": `${site.url}/wiki#termset` },
+    citation: sourceIds.map((id) => {
+      const s = sources[id];
+      return {
+        "@type": "CreativeWork",
+        name: s.title,
+        publisher: s.publisher,
+        ...(s.url ? { url: s.url.startsWith("/") ? `${site.url}${s.url}` : s.url } : {}),
+      };
+    }),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** 词条问答：FAQPage */
+export function TermFaqJsonLd({ slug }: { slug: string }) {
+  const term = getTerm(slug);
+  if (!term || term.faqs.length === 0) return null;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/wiki/${term.slug}#faq`,
+    mainEntity: term.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
   };
 

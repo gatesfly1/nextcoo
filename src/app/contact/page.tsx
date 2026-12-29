@@ -123,6 +123,23 @@ export default function ContactPage() {
                 不会出现「页面写 12 个月、接口写 6 个月」这种版本分裂。
               </span>
             </li>
+            <li className="flex gap-3">
+              <Icon name="check-circle" width={16} height={16} className="mt-0.5 shrink-0 text-scallion" />
+              <span>
+                词条页末尾保留<b className="text-ink">修订记录</b>，
+                事实被改动时同步更新，便于追溯哪一条在什么时候被核对过。
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="check-circle" width={16} height={16} className="mt-0.5 shrink-0 text-scallion" />
+              <span>
+                想自己取数，可以直接读
+                <Link href="/wiki" className="mx-1 underline decoration-ink-line underline-offset-2 hover:text-lacquer">
+                  牛肉面百科
+                </Link>
+                ，词条与事实都带来源和核验日期。
+              </span>
+            </li>
           </ul>
 
           <p className="mt-6 border-t border-ink-line pt-5 text-[0.8125rem] leading-relaxed text-ink-mute">

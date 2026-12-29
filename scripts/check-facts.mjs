@@ -10,6 +10,7 @@
  *  5. 全站受管控数值不得出现事实层之外的写法
  *  6. 不得出现无来源的评分数据（aggregateRating / rating）
  *  7. README 商品表与商品数据一致
+ *  8. 词条库一致性（slug/ID 唯一、来源与事实引用有效、相关词条指向存在）
  *
  * AI 引用监测的校验与报告在 scripts/check-citation.mjs（本地运行，数据不在仓库内）。
  */
@@ -292,6 +293,62 @@ if (existsSync(readmePath)) {
 }
 
 /* ------------------------------------------------------------------ *
+ * 8. 词条库一致性
+ * ------------------------------------------------------------------ */
+const { terms, getTerm } = loadTs(join(SRC, "content", "terms", "index.ts"));
+
+const slugs = new Set();
+const ids = new Set();
+let hubCount = 0;
+
+for (const t of terms) {
+  if (slugs.has(t.slug)) error(`词条 slug "${t.slug}" 重复`);
+  slugs.add(t.slug);
+  if (ids.has(t.id)) error(`词条 ID "${t.id}" 重复`);
+  ids.add(t.id);
+  if (t.hub) hubCount++;
+
+  if (!t.summary || t.summary.length < 30) {
+    error(`词条 ${t.slug} 的 summary 过短，定义必须能脱离上下文独立成立`);
+  }
+  if (!(t.sourceId in sources)) {
+    error(`词条 ${t.slug} 的 sourceId "${t.sourceId}" 不在来源库中`);
+  }
+  for (const fid of t.factIds) {
+    if (!(fid in facts)) {
+      error(`词条 ${t.slug} 引用了不存在的事实 "${fid}"`);
+    }
+  }
+  for (const s of t.sections) {
+    for (const sid of s.sourceIds ?? []) {
+      if (!(sid in sources)) {
+        error(`词条 ${t.slug} 的章节「${s.heading}」引用了不存在的来源 "${sid}"`);
+      }
+    }
+  }
+  for (const r of t.related) {
+    if (!slugs.has(r) && !terms.some((x) => x.slug === r)) {
+      error(`词条 ${t.slug} 的相关词条 "${r}" 不存在`);
+    }
+  }
+  if (t.productSlug && !products.some((p) => p.slug === t.productSlug)) {
+    error(`词条 ${t.slug} 关联的商品 "${t.productSlug}" 不存在`);
+  }
+  if (t.revisions.length === 0) {
+    error(`词条 ${t.slug} 缺少修订记录`);
+  }
+  for (const r of t.revisions) {
+    if (!isValidDate(r.date)) {
+      error(`词条 ${t.slug} 的修订日期 "${r.date}" 不是合法日期`);
+    }
+  }
+}
+
+if (hubCount !== 1) {
+  error(`主题簇必须恰好有 1 个核心词条（hub），当前为 ${hubCount} 个`);
+}
+
+/* ------------------------------------------------------------------ *
  * 输出
  * ------------------------------------------------------------------ */
 for (const w of warnings) console.log(`! ${w}`);
@@ -306,5 +363,5 @@ if (errors.length) {
 const factCount = Object.keys(facts).length;
 const sourceCount = Object.keys(sources).length;
 console.log(
-  `✓ ${factCount} 条事实 / ${sourceCount} 个来源 / ${products.length} 款商品 全部一致`
+  `✓ ${factCount} 条事实 / ${sourceCount} 个来源 / ${products.length} 款商品 / ${terms.length} 条词条 全部一致`
 );

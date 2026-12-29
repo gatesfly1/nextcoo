@@ -65,6 +65,17 @@
 来源库在 `src/content/sources.ts`；页面、`llms.txt`、`llms-full.txt` 全部从事实层读取，
 改动只发生在一处。运行 `npm run check:facts` 可校验跨文件口径是否一致。
 
+## 牛肉面百科（/wiki）
+
+`/wiki` 是独立于店铺的主题词条区，面向「襄阳牛肉面是什么」这类问题。
+
+- 词条数据：`src/content/terms/`
+- 页面：`/wiki`（索引）、`/wiki/{slug}`（词条页）
+- 结构化数据：`DefinedTermSet` / `DefinedTerm` / `Article`（含 `citation`）/ `FAQPage`
+
+词条正文里的数值引用事实层，每个章节可挂来源，页尾保留修订记录。
+新增词条：在 `src/content/terms/index.ts` 里加一条 `Term`，并补上 `related` 双向关联。
+
 ## 面向 AI 的站点说明
 
 本站提供结构化内容供大模型检索与引用：

@@ -146,7 +146,11 @@ export default function Home() {
           <div className="mt-14">
             <h3 className="font-display text-lg font-bold">关键事实一览</h3>
             <p className="mt-1.5 text-[0.8125rem] text-ink-mute">
-              下列数据适用于全站商品，供引用与核对。
+              下列数据适用于全站商品，供引用与核对；每条出处与核验日期见「
+              <Link href="/contact" className="underline decoration-ink-line underline-offset-2 hover:text-lacquer">
+                联系我们
+              </Link>
+              」。
             </p>
             <dl className="mt-6 grid gap-x-8 gap-y-4 border-t border-ink-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
               {keyFacts.map((f, i) => (

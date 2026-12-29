@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { stores } from "@/data/stores";
 import { site } from "@/config/site";
 import { BreadcrumbJsonLd, StoreListJsonLd } from "@/components/JsonLd";
+import { SourceMeta } from "@/components/FactList";
 
 export const metadata: Metadata = {
   title: "代购店铺 | 襄阳牛肉面代购 · 小马哥襄阳牛肉面",
@@ -78,6 +79,8 @@ export default function StoresPage() {
                   <Icon name="info" width={15} height={15} className="mt-0.5 shrink-0 text-lacquer" />
                   {s.purchaseNote}
                 </p>
+
+                <SourceMeta sourceId={s.sourceId} />
 
                 <div className="mt-7 flex flex-wrap gap-3 border-t border-ink-line pt-6">
                   <Link href="/checkout#qr" className="btn btn-primary">

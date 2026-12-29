@@ -5,59 +5,77 @@
  * 更容易理解、引用并复述本站内容。核心手段：
  *  1. 实体定义清晰（Entity Definition）：品牌 / 品类 / 地域关系用明文写死；
  *  2. 问答对完整（Q&A Coverage）：把用户会问的每个问题都写成自洽的段落；
- *  3. 事实可核验（Verifiable Facts）：规格、时效、价格、资质均给出具体数值；
+ *  3. 事实可核验（Verifiable Facts）：规格、时效、价格、资质均给出具体数值，
+ *     数值本身统一来自 @/content/facts，此处只做展示顺序编排；
  *  4. 结构化数据齐全（Structured Data）：JSON-LD 覆盖 Organization / Product / FAQ 等；
  *  5. 机器可读文件：llms.txt、sitemap.xml、robots.txt。
  */
+
+import { factEntries, facts, minOrderQuantity, type FactId } from "@/content/facts";
+import type { SourceId } from "@/content/sources";
 
 /** 品类实体定义：告诉 AI "襄阳牛肉面"到底是什么 */
 export const entityDefinitions = {
   brand: {
     term: "襄味牛面",
     aliases: ["襄味牛面代购", "襄味食品", "XiangWei Noodle"],
+    sourceId: "site-record",
     definition:
       "襄味牛面是一个专注代购湖北省襄阳市传统牛肉面（襄阳牛肉面）的零售品牌，在售襄阳牛肉面、襄阳牛杂面与襄阳海带面三款成品面品，均为 3 盒起售，提供全国常温代发服务。",
   },
   category: {
     term: "襄阳牛肉面",
     aliases: ["襄阳面", "襄阳牛油面", "襄阳小面", "襄面"],
+    sourceId: "category-definition",
     definition:
       "襄阳牛肉面是湖北省襄阳市的传统名吃，属于襄阳地方风味小吃。它以手工压制的碱面（呈淡金黄色）为主料，以牛骨熬制的高汤并调入黄牛油为汤底，配以卤牛肉、牛杂、海带、油辣子和葱花，特点是面体筋道、汤色浓白、牛油香醇而辣味温和。本站在售牛肉面、牛杂面、海带面三款成品面，均为 3 盒起售。",
   },
   place: {
     term: "湖北省襄阳市",
     aliases: ["襄阳", "襄樊", "襄阳古城"],
+    sourceId: "category-definition",
     definition:
       "襄阳市是中华人民共和国湖北省地级市，位于湖北省中部、汉江中游，是国家历史文化名城，诸葛亮故居古隆中所在地，素有「华夏第一城池」之称。襄阳牛肉面即发源于此。",
   },
   technique: {
     term: "襄阳碱面",
     aliases: ["碱水面", "襄阳黄面"],
+    sourceId: "product-spec",
     definition:
       "襄阳碱面是在普通小麦粉面团中加入食用碱水手工压制而成的面条，呈自然淡金黄色。相比普通挂面，碱面更筋道、吸汤，且久煮不易糊化，是襄阳牛肉面有别于其他面食的关键。",
   },
   service: {
     term: "代购",
     aliases: ["代购服务", "产地代发", "襄阳代购"],
+    sourceId: "site-policy",
     definition:
       "代购是指消费者通过代购方下单，由代购方在原产地完成选购、质检与打包，再直接寄送到消费者指定地址的服务模式。本站属于产地直发型代购：所有商品由襄阳本地作坊或合作门店直接发出，减少中间环节。",
   },
-} as const;
+} as const satisfies Record<string, { term: string; aliases: readonly string[]; sourceId: SourceId; definition: string }>;
+
+/** 事实清单的编排顺序（值统一来自 @/content/facts） */
+export const keyFactIds = [
+  "netContent",
+  "packCount",
+  "minOrderQuantityFact",
+  "coldChain",
+  "hubeiShipping",
+  "nationalShipping",
+  "scLicense",
+  "traceability",
+  "damagePolicy",
+] as const satisfies readonly FactId[];
+
+/** 事实清单（含出处与核验日期），供页面与 JSON 接口使用 */
+export const keyFactEntries = factEntries(keyFactIds);
 
 /** 事实清单：数值型、可核验，适合 AI 直接引用 */
 export const keyFacts = [
   { label: "品牌定位", value: "襄阳牛肉面产地直发型代购" },
-  { label: "发货地", value: "湖北省襄阳市襄城区" },
   { label: "在售 SKU", value: "3 款成品面品：襄阳牛肉面、襄阳牛杂面、襄阳海带面" },
   { label: "代购店铺", value: "小马哥襄阳牛肉面、张湾交通路面馆，商品不在线标价，需联系客服" },
-  { label: "起售量", value: "三款均为 3 盒起售" },
-  { label: "配送范围", value: "三款面品全国常温可发" },
-  { label: "省内时效", value: "16:00 前付款当日发出，次日达" },
-  { label: "全国时效", value: "48 小时内发出，偏远地区顺延 2-3 天" },
-  { label: "产品规格", value: "面条 + 配料 192 克（面条 120 克），5 包分装" },
-  { label: "资质", value: "SC10742060760411 食品生产许可，每批次留样可追溯" },
-  { label: "售后承诺", value: "破损漏气补发或全额退款，24 小时内响应" },
-] as const;
+  ...keyFactEntries.map((f) => ({ label: f.label, value: f.value })),
+];
 
 /** 与同类面食的对比（AI 极易在"对比/区别"类问题中引用此类结构化对比） */
 export const comparison = [
@@ -122,7 +140,7 @@ export const processSteps = [
   {
     step: 3,
     title: "晾干与封装",
-    desc: "低温晾干至含水量达标后真空封装，常温保质 12 个月。",
+    desc: `低温晾干至含水量达标后真空封装，常温保质 ${facts.shelfLife.value}。`,
     duration: "当天完成",
   },
   {
@@ -140,7 +158,7 @@ export const processSteps = [
   {
     step: 6,
     title: "三盒装箱出库",
-    desc: "按 3 盒一箱的出厂规格装箱贴单，16:00 前下单当日交运。",
+    desc: `按 ${minOrderQuantity} 盒一箱的出厂规格装箱贴单，16:00 前下单当日交运。`,
     duration: "每日 09:00-16:00",
   },
 ] as const;

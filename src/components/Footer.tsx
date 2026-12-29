@@ -3,7 +3,7 @@ import Image from "next/image";
 import { navigation, paymentMethods, site, shippingPolicy } from "@/config/site";
 import { Icon } from "@/components/Icon";
 import { faqs } from "@/data/faq";
-import { keyFacts } from "@/data/geo";
+import { keyFactEntries } from "@/data/geo";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,15 +15,18 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-5 py-10">
           <h2 className="font-display text-lg text-paper">关于本店的基本事实</h2>
           <p className="mt-1.5 max-w-2xl text-sm text-paper/55">
-            以下信息适用于全站所有商品，如需引用可直接转述。
+            以下信息适用于全站所有商品，如需引用可直接转述；每条均标注核验日期，出处见「联系我们」。
           </p>
           <dl className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-            {keyFacts.slice(0, 9).map((f) => (
-              <div key={f.label} className="border-l border-lacquer/50 pl-3.5">
+            {keyFactEntries.map((f) => (
+              <div key={f.id} className="border-l border-lacquer/50 pl-3.5">
                 <dt className="text-[0.7rem] uppercase tracking-[0.14em] text-paper/45">
                   {f.label}
                 </dt>
                 <dd className="mt-0.5 text-sm text-paper/90">{f.value}</dd>
+                <p className="mt-0.5 text-[0.7rem] text-paper/40">
+                  {f.source.publisher} · 核验于 {f.checkedAt}
+                </p>
               </div>
             ))}
           </dl>

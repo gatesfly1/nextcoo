@@ -1,7 +1,12 @@
 /**
  * 站点全局配置
  * 交付时只需修改本文件即可完成全站品牌、联系方式、商品与文案替换。
+ *
+ * 口径类内容（联系方式、主体、配送政策）一律从 @/content/facts 读取，
+ * 保证「一份事实，全站一致」，并保留出处与核验日期。
  */
+
+import { facts } from "@/content/facts";
 
 export const site = {
   /** 站点名称（品牌名） */
@@ -21,15 +26,18 @@ export const site = {
 
   /** 联系方式 */
   contact: {
-    wechat: "zsy80118",
+    /** 客服微信号 */
+    wechat: facts.wechatId.value,
+    /** 客服微信昵称（微信号与昵称是两个字段，机器读取时需区分） */
+    wechatNickname: facts.wechatNickname.value,
     /** 客服电话（留空则全站不展示电话，只引导加微信） */
     phone: "" as string,
     /** 客服时间 */
-    serviceHours: "每日 09:00 - 22:00",
+    serviceHours: facts.serviceHours.value,
     /** 公司主体 */
-    company: "襄阳漫溯网络工作室",
+    company: facts.company.value,
     /** 统一社会信用代码（用于 JSON-LD Organization 与资质展示） */
-    creditCode: "92420602MAERCYGG8K",
+    creditCode: facts.creditCode.value,
   },
 
   /** 发货地与仓库 */
@@ -37,15 +45,22 @@ export const site = {
     province: "湖北省",
     city: "襄阳市",
     district: "襄城区",
-    address: "湖北省襄阳市襄城区尹集乡紫薇园路023号襄水电商产业园226室",
+    address: facts.originAddress.value,
     /** 经纬度（用于 LocalBusiness / Geo 坐标） */
     geo: { lat: 32.0102, lng: 112.1224 },
   },
 
-  /** 社交 / 内容平台（GEO 实体一致性用） */
+  /**
+   * 社交 / 内容平台账号（GEO 实体一致性用）。
+   * 只填写已开设且可访问的真实主页地址；留空则不写入结构化数据 sameAs，
+   * 避免把无法核验的账号当成实体一致性证据。
+   */
   social: {
+    /** 微博主页 */
     weibo: "https://weibo.com/xiangwei-noodle",
+    /** 小红书主页 */
     xiaohongshu: "https://www.xiaohongshu.com/user/profile/xiangwei-noodle",
+    /** 抖音主页 */
     douyin: "https://www.douyin.com/user/xiangwei-noodle",
   },
 } as const;
@@ -63,15 +78,21 @@ export const navigation = [
 /** 物流与配送政策（详情页与 FAQ 共用，保证全站口径一致） */
 export const shippingPolicy = {
   /** 省内时效 */
-  hubei: "湖北省内订单 16:00 前付款当日发出，省内次日达（襄阳/武汉等地最快 24 小时）",
+  hubei: facts.hubeiShipping.value,
   /** 全国时效 */
-  national: "全国其他地区常温商品 48 小时内发出，偏远地区（新疆、西藏、内蒙古部分区县）顺延 2-3 天",
+  national: facts.nationalShipping.value,
   /** 配送限制 */
-  coldChain:
-    "三款面品均为常温代发，常温全国可发；湖北省内 16:00 前付款当日发出。",
+  coldChain: facts.coldChain.value,
   /** 不配送地区 */
-  excluded:
-    "港澳台及部分偏远地区暂不发货，下单前可联系客服确认。",
+  excluded: facts.excludedRegions.value,
+} as const;
+
+/** 售后与开票政策 */
+export const afterSalesPolicy = {
+  /** 破损处理 */
+  damage: facts.damagePolicy.value,
+  /** 开票 */
+  invoice: facts.invoicePolicy.value,
 } as const;
 
 /** 服务承诺（信任区文案） */

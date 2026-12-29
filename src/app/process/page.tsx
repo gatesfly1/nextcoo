@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
-import { shippingPolicy } from "@/config/site";
-import { site } from "@/config/site";
+import { shippingPolicy, afterSalesPolicy, paymentMethods, site } from "@/config/site";
+import { facts, minOrderQuantity } from "@/content/facts";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { SourceMeta } from "@/components/FactList";
 
 export const metadata: Metadata = {
   title: "代购流程 | 襄阳牛肉面代购如何下单与配送",
@@ -23,12 +24,12 @@ export default function ProcessPage() {
     },
     {
       t: "2. 扫码联系客服",
-      d: "扫卡片下方的客服微信二维码（微信名：盖茨飞），把卡片发给客服；客服在 30 分钟内确认收货地址与支付方式。",
+      d: `扫卡片下方的客服微信二维码（微信名：${facts.wechatNickname.value}），把卡片发给客服；客服在 30 分钟内确认收货地址与支付方式。`,
       i: "message-circle" as const,
     },
     {
       t: "3. 产地生产装箱",
-      d: "工厂按 3 盒一箱的出厂规格压制碱面、熬制牛油包、分装配料，当日装箱贴单发出。",
+      d: `工厂按 ${minOrderQuantity} 盒一箱的出厂规格压制碱面、熬制牛油包、分装配料，当日装箱贴单发出。`,
       i: "layers" as const,
     },
     {
@@ -58,8 +59,9 @@ export default function ProcessPage() {
             从下单到吃上，五步
           </h1>
           <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.9] text-ink-soft">
-            三款面品都由具备 SC 食品生产许可的襄阳本地工厂生产，每批次留样可追溯，出厂前提供第三方检测报告。
+            三款面品都由具备 SC 食品生产许可的襄阳本地工厂生产（许可证编号 {facts.scLicense.value}），{facts.traceability.value}。
           </p>
+          <SourceMeta sourceId="sc-license" />
         </div>
       </section>
 
@@ -118,10 +120,10 @@ export default function ProcessPage() {
                 ["全国时效", shippingPolicy.national],
                 ["配送限制", shippingPolicy.coldChain],
                 ["不可达地区", shippingPolicy.excluded],
-                ["破损处理", "签收后 24 小时内拍照反馈，直接补发或全额退款，无需寄回"],
+                ["破损处理", afterSalesPolicy.damage],
                 ["售后期限", "7 天内非质量问题可申请退换，食品类需保持未拆封"],
-                ["支付方式", "微信支付、支付宝、银行卡、企业对公转账"],
-                ["发票", "电子普通发票 3 个工作日内通过客服微信发送；专用发票需提前提供开票资料"],
+                ["支付方式", paymentMethods.join("、")],
+                ["发票", afterSalesPolicy.invoice],
               ].map(([k, v]) => (
                 <tr key={k}>
                   <th scope="row" className="border-b border-ink-line py-4 pr-4 align-top font-medium text-ink">

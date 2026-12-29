@@ -6,7 +6,8 @@ import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { BreadcrumbJsonLd, HowToJsonLd } from "@/components/JsonLd";
 import { products } from "@/data/products";
-import { site } from "@/config/site";
+import { site, paymentMethods } from "@/config/site";
+import { facts, minOrderQuantity } from "@/content/facts";
 
 export const metadata: Metadata = {
   title: "下单方式 | 襄阳牛肉面代购怎么下单、微信下单流程",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     t: "选商品与规格",
-    d: "在商品页挑好面品与规格，确认起售数量与价格。三款襄阳面均为 3 盒起售，数量低于起售量无法下单。",
+    d: `在商品页挑好面品与规格，确认起售数量与价格。三款襄阳面均为 ${minOrderQuantity} 盒起售，数量低于起售量无法下单。`,
     i: "shopping-cart" as const,
   },
   {
@@ -34,7 +35,7 @@ const steps = [
   },
   {
     t: "扫小票上的二维码",
-    d: "小票下方是客服微信二维码。扫一扫添加客服（微信：盖茨飞），把小票转发过去即可，不用再敲一遍商品清单。",
+    d: `小票下方是客服微信二维码。扫一扫添加客服（微信：${facts.wechatNickname.value}），把小票转发过去即可，不用再敲一遍商品清单。`,
     i: "qr-code" as const,
   },
   {
@@ -132,7 +133,7 @@ export default function OrderGuidePage() {
               <ShareCardPreview
                 items={sampleItems}
                 subtotal={sampleSubtotal}
-                wechatName="盖茨飞"
+                wechatName={facts.wechatNickname.value}
                 slogan={site.slogan}
               />
             </div>
@@ -153,7 +154,7 @@ export default function OrderGuidePage() {
             <div className="inline-block rounded-lg border border-ink-line bg-white p-4">
               <Image
                 src="/img/wechat-qr.png"
-                alt="襄味牛面客服微信二维码，微信名：盖茨飞"
+                alt={`襄味牛面客服微信二维码，微信名：${facts.wechatNickname.value}`}
                 width={656}
                 height={656}
                 sizes="(max-width: 1024px) 80vw, 320px"
@@ -161,17 +162,17 @@ export default function OrderGuidePage() {
               />
             </div>
             <p className="mt-4 text-[0.8125rem] text-ink-mute">
-              微信昵称：盖茨飞 · 扫码添加，备注「襄阳牛肉面」优先通过
+              微信昵称：{facts.wechatNickname.value}（微信号 {site.contact.wechat}）· 扫码添加，备注「襄阳牛肉面」优先通过
             </p>
           </div>
 
           <div className="lg:col-span-7">
             <dl className="divide-y divide-ink-line border-y border-ink-line">
               {[
-                ["客服微信", "盖茨飞（扫码添加）"],
+                ["客服微信", `${facts.wechatNickname.value}（扫码添加）`],
                 ["在线时间", site.contact.serviceHours],
                 ["发货仓", site.origin.address],
-                ["支付方式", "微信支付、支付宝、银行卡、企业对公转账"],
+                ["支付方式", paymentMethods.join("、")],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-6 py-3.5">
                   <dt className="w-24 shrink-0 text-[0.8125rem] text-ink-mute">{k}</dt>

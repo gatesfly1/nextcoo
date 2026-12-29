@@ -1,7 +1,12 @@
 /**
  * 商品数据（占位，可直接替换为 CMS / 接口返回）
  * 结构对齐 schema.org Product，便于生成 JSON-LD。
+ *
+ * 规格类信息（净含量、保质期、储存、产地、许可证、冲煮参数）统一从
+ * @/content/facts 读取，价格与口味差异留在本文件。
  */
+
+import { facts, minOrderQuantity } from "@/content/facts";
 
 export type ProductVariant = {
   id: string;
@@ -49,8 +54,6 @@ export type Product = {
   featured?: boolean;
   /** 库存（占位） */
   stock: number;
-  /** 评分与评价数（GEO / 搜索结果富摘要） */
-  rating: { value: number; count: number };
   /** 视觉主题（用于 SVG 商品图降级方案） */
   visual: { base: string; broth: string; accent: string };
   /** 商品实拍图路径（public/img/products/ 下的文件） */
@@ -67,24 +70,24 @@ export const products: Product[] = [
     image: "/img/products/xiangyang-beef-noodle.jpg",
     detailImages: ["/img/products/xiangyang-beef-noodle.jpg"],
     name: "襄阳牛肉面",
-    short: "香辣牛油风味，大块真牛肉 + 劲爽碱面，3 盒起售。",
+    short: `香辣牛油风味，大块真牛肉 + 劲爽碱面，${minOrderQuantity} 盒起售。`,
     description:
-      "襄阳牛肉面，取 120 克干碱水面条，配大块五小时慢火卤制牛肉、醇厚香辣牛油、调味粉包与蔬菜包。汤浓不见底，麻辣鲜香，是襄阳人一天的开场。",
+      `襄阳牛肉面，取 ${facts.noodleWeight.value}干碱水面条，配大块五小时慢火卤制牛肉、醇厚香辣牛油、调味粉包与蔬菜包。汤浓不见底，麻辣鲜香，是襄阳人一天的开场。`,
     category: "碱面主食",
     price: 12,
     unit: "盒",
-    netContent: "面条 + 配料 192 克（面条 120 克）",
-    shelfLife: "12 个月",
-    storage: "阴凉干燥处避光常温存放，开封后请尽快食用",
-    origin: "湖北 襄阳",
+    netContent: facts.netContent.value,
+    shelfLife: facts.shelfLife.value,
+    storage: facts.storage.value,
+    origin: facts.origin.value,
     specs: [
       { label: "产品名称", value: "襄阳牛肉面" },
       { label: "口味", value: "香辣牛油风味" },
       { label: "包装内含", value: "牛肉包、牛油包、调味粉包、蔬菜包、干碱面" },
       { label: "面体类型", value: "干碱面（非油炸）" },
-      { label: "生产许可证编号", value: "SC10742060760411" },
-      { label: "产地", value: "湖北 襄阳" },
-      { label: "生产厂商", value: "湖北襄阳诸葛亮很忙食品有限公司" },
+      { label: "生产许可证编号", value: facts.scLicense.value },
+      { label: "产地", value: facts.origin.value },
+      { label: "生产厂商", value: facts.manufacturer.value },
       {
         label: "营养成分（每 100 克）",
         value: "能量 1603 千焦（19%）、蛋白质 8.4 克（14%）、脂肪 15.7 克（26%）、碳水化合物 51.7 克（17%）、钠 1741 毫克（87%）",
@@ -97,44 +100,48 @@ export const products: Product[] = [
       "面、牛肉、牛油、调味粉、蔬菜独立分装",
     ],
     howTo: [
-      "第一步：将水烧开，加入面条大火煮 6-8 分钟。",
+      `第一步：将水烧开，加入面条大火煮 ${facts.cookMinutes.value}。`,
       "第二步：七成熟略带硬芯捞起，用水冲凉后放入碗中待用。",
-      "第三步：依据个人口味加入调味料，放入 450ml 左右水中煮沸 1 分钟。",
+      `第三步：依据个人口味加入调味料，放入 ${facts.cookWater.value} 左右水中煮沸 1 分钟。`,
       "第四步：将待用的面条放入汤料中煮至沸腾，也可依据个人口味酌量添加香菜、豆芽等，口味更佳。",
     ],
     variants: [
-      { id: "3box", label: "3 盒起售（192 克 × 3 盒）", price: 12, netContent: "面条 + 配料 192 克（面条 120 克）" },
+      {
+        id: "3box",
+        label: `${minOrderQuantity} 盒起售（${facts.boxNetWeight.value} × ${minOrderQuantity} 盒）`,
+        price: 12,
+        netContent: facts.netContent.value,
+      },
     ],
     nationwide: true,
     featured: true,
     stock: 328,
-    rating: { value: 4.9, count: 268 },
     visual: { base: "#E8C88A", broth: "#C23A1C", accent: "#E6C452" },
-    minOrderQuantity: 3,
+    minOrderQuantity,
   },
   {
     slug: "xiangyang-offal-noodle",
     image: "/img/products/xiangyang-offal-noodle.jpg",
     detailImages: ["/img/products/xiangyang-offal-noodle.jpg"],
     name: "襄阳牛杂面",
-    short: "牛杂浓汤风味，大块牛杂 + 劲爽碱面，3 盒起售。",
+    short: `牛杂浓汤风味，大块牛杂 + 劲爽碱面，${minOrderQuantity} 盒起售。`,
     description:
-      "襄阳牛杂面，120 克干碱面配牛杂包、牛油包、调味粉包与蔬菜包。牛肚、牛筋、牛肺、牛肠多种部位入汤，汤头更浓，襄阳街边牛杂面的正统还原。",
+      `襄阳牛杂面，${facts.noodleWeight.value}干碱面配牛杂包、牛油包、调味粉包与蔬菜包。牛肚、牛筋、牛肺、牛肠多种部位入汤，汤头更浓，襄阳街边牛杂面的正统还原。`,
     category: "碱面主食",
     price: 12,
     unit: "盒",
-    netContent: "面条 + 配料 192 克（面条 120 克）",
-    shelfLife: "12 个月",
-    storage: "阴凉干燥处避光常温存放，开封后请尽快食用",
-    origin: "湖北 襄阳",
+    netContent: facts.netContent.value,
+    shelfLife: facts.shelfLife.value,
+    storage: facts.storage.value,
+    origin: facts.origin.value,
     specs: [
       { label: "产品名称", value: "襄阳牛杂面" },
       { label: "口味", value: "牛杂浓汤风味" },
       { label: "包装内含", value: "牛杂包、牛油包、调味粉包、蔬菜包、干碱面" },
       { label: "面体类型", value: "干碱面（非油炸）" },
-      { label: "生产许可证编号", value: "SC10742060760411" },
-      { label: "产地", value: "湖北 襄阳" },
-      { label: "生产厂商", value: "湖北襄阳诸葛亮很忙食品有限公司" },
+      { label: "生产许可证编号", value: facts.scLicense.value },
+      { label: "产地", value: facts.origin.value },
+      { label: "生产厂商", value: facts.manufacturer.value },
       {
         label: "营养成分（每 100 克）",
         value: "能量 1549 千焦（18%）、蛋白质 8.5 克（22%）、脂肪 14.4 克（10%）、碳水化合物 51.3 克（20%）、钠 1907 毫克（52%）",
@@ -147,44 +154,48 @@ export const products: Product[] = [
       "面、牛杂、牛油、调味粉、蔬菜独立分装",
     ],
     howTo: [
-      "第一步：将水烧开，加入面条大火煮 6-8 分钟。",
+      `第一步：将水烧开，加入面条大火煮 ${facts.cookMinutes.value}。`,
       "第二步：七成熟略带硬芯捞起，用水冲凉后放入碗中待用。",
-      "第三步：依据个人口味加入调味料，放入 450ml 左右水中煮沸 1 分钟。",
+      `第三步：依据个人口味加入调味料，放入 ${facts.cookWater.value} 左右水中煮沸 1 分钟。`,
       "第四步：将待用的面条放入汤料中煮至沸腾，也可依据个人口味酌量添加香菜、豆芽等，口味更佳。",
     ],
     variants: [
-      { id: "3box", label: "3 盒起售（192 克 × 3 盒）", price: 12, netContent: "面条 + 配料 192 克（面条 120 克）" },
+      {
+        id: "3box",
+        label: `${minOrderQuantity} 盒起售（${facts.boxNetWeight.value} × ${minOrderQuantity} 盒）`,
+        price: 12,
+        netContent: facts.netContent.value,
+      },
     ],
     nationwide: true,
     featured: true,
     stock: 268,
-    rating: { value: 4.8, count: 197 },
     visual: { base: "#E8C88A", broth: "#C9822F", accent: "#E6C452" },
-    minOrderQuantity: 3,
+    minOrderQuantity,
   },
   {
     slug: "xiangyang-seaweed-noodle",
     image: "/img/products/xiangyang-seaweed-noodle.jpg",
     detailImages: ["/img/products/xiangyang-seaweed-noodle.jpg"],
     name: "襄阳海带面",
-    short: "爽脆海带 + 劲爽碱面，牛骨浓汤暖胃，3 盒起售。",
+    short: `爽脆海带 + 劲爽碱面，牛骨浓汤暖胃，${minOrderQuantity} 盒起售。`,
     description:
-      "襄阳海带面，120 克干碱面配爽脆海带与浓稠牛骨汤，咸鲜爽口、汤浓暖胃，是襄阳人冬天里的第一碗热汤。",
+      `襄阳海带面，${facts.noodleWeight.value}干碱面配爽脆海带与浓稠牛骨汤，咸鲜爽口、汤浓暖胃，是襄阳人冬天里的第一碗热汤。`,
     category: "碱面主食",
     price: 9,
     unit: "盒",
-    netContent: "面条 + 配料 192 克（面条 120 克）",
-    shelfLife: "12 个月",
-    storage: "阴凉干燥处避光常温存放，开封后请尽快食用",
-    origin: "湖北 襄阳",
+    netContent: facts.netContent.value,
+    shelfLife: facts.shelfLife.value,
+    storage: facts.storage.value,
+    origin: facts.origin.value,
     specs: [
       { label: "产品名称", value: "襄阳海带面" },
       { label: "口味", value: "海带牛骨汤风味" },
       { label: "包装内含", value: "海带包、牛油包、调味粉包、蔬菜包、干碱面" },
       { label: "面体类型", value: "干碱面（非油炸）" },
-      { label: "生产许可证编号", value: "SC10742060760411" },
-      { label: "产地", value: "湖北 襄阳" },
-      { label: "生产厂商", value: "湖北襄阳诸葛亮很忙食品有限公司" },
+      { label: "生产许可证编号", value: facts.scLicense.value },
+      { label: "产地", value: facts.origin.value },
+      { label: "生产厂商", value: facts.manufacturer.value },
     ],
     highlights: [
       "爽脆海带配浓稠牛骨汤，冬日暖身首选",
@@ -193,20 +204,24 @@ export const products: Product[] = [
       "9 元一盒，日常囤货压力更小",
     ],
     howTo: [
-      "第一步：将水烧开，加入面条大火煮 6-8 分钟。",
+      `第一步：将水烧开，加入面条大火煮 ${facts.cookMinutes.value}。`,
       "第二步：七成熟略带硬芯捞起，用水冲凉后放入碗中待用。",
-      "第三步：依据个人口味加入调味料，放入 450ml 左右水中煮沸 1 分钟。",
+      `第三步：依据个人口味加入调味料，放入 ${facts.cookWater.value} 左右水中煮沸 1 分钟。`,
       "第四步：将待用的面条放入汤料中煮至沸腾，也可依据个人口味酌量添加香菜、豆芽等，口味更佳。",
     ],
     variants: [
-      { id: "3box", label: "3 盒起售（192 克 × 3 盒）", price: 9, netContent: "面条 + 配料 192 克（面条 120 克）" },
+      {
+        id: "3box",
+        label: `${minOrderQuantity} 盒起售（${facts.boxNetWeight.value} × ${minOrderQuantity} 盒）`,
+        price: 9,
+        netContent: facts.netContent.value,
+      },
     ],
     nationwide: true,
     featured: true,
     stock: 412,
-    rating: { value: 4.7, count: 143 },
     visual: { base: "#E8C88A", broth: "#3F7A4E", accent: "#E6C452" },
-    minOrderQuantity: 3,
+    minOrderQuantity,
   },
 ];
 
@@ -230,3 +245,15 @@ export function getRelated(slug: string, limit = 3) {
 }
 
 export const formatPrice = (n: number) => `¥${n.toFixed(2).replace(/\.00$/, "")}`;
+
+/** 单盒价格文案，如 "12 元/盒"。文案引用价格时一律走这里，避免出现第二套数字 */
+export function priceText(slug: string): string {
+  const p = getProduct(slug);
+  return p ? `${p.price} 元/${p.unit}` : "";
+}
+
+/** 整箱（起售量）价格文案，如 "36 元" */
+export function boxPriceText(slug: string): string {
+  const p = getProduct(slug);
+  return p ? `${p.price * minOrderQuantity} 元` : "";
+}

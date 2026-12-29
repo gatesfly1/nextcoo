@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { FactList } from "@/components/FactList";
 import { site } from "@/config/site";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -16,7 +17,7 @@ export default function ContactPage() {
       i: "message-circle" as const,
       t: "客服微信",
       v: site.contact.wechat,
-      d: "最快的方式。发商品链接或问题过去，直接对接襄阳本地客服。",
+      d: `最快的方式。发商品链接或问题过去，直接对接襄阳本地客服。微信昵称：${site.contact.wechatNickname}。`,
       action: "复制微信号",
     },
     {
@@ -71,20 +72,22 @@ export default function ContactPage() {
         {/* 主体信息 */}
         <div className="card mt-10 p-7 sm:p-9">
           <h2 className="font-display text-lg font-bold">主体信息</h2>
-          <dl className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-            {[
-              ["品牌名称", site.name],
-              ["运营主体", site.contact.company],
-              ["统一社会信用代码", site.contact.creditCode],
-              ["发货地", `${site.origin.province} ${site.origin.city} ${site.origin.district}`],
-              ["客服服务时间", site.contact.serviceHours],
-            ].map(([k, v]) => (
-              <div key={k} className="flex gap-4 border-b border-ink-line pb-3">
-                <dt className="w-32 shrink-0 text-[0.8125rem] text-ink-mute">{k}</dt>
-                <dd className="text-[0.875rem] text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-2 text-[0.8125rem] text-ink-mute">
+            以下信息均标注来源与核验日期，可按来源自行查验。
+          </p>
+          <FactList
+            ids={[
+              "company",
+              "creditCode",
+              "originAddress",
+              "scLicense",
+              "traceability",
+              "serviceHours",
+              "wechatId",
+              "wechatNickname",
+            ]}
+            className="mt-6"
+          />
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/products" className="btn btn-primary">
@@ -95,6 +98,37 @@ export default function ContactPage() {
               先看常见问题
             </Link>
           </div>
+        </div>
+
+        {/* 核验机制：把「我们怎么说」和「你怎么查」都摆出来 */}
+        <div className="card mt-6 p-7 sm:p-9">
+          <h2 className="font-display text-lg font-bold">怎么核验我们给的信息</h2>
+          <p className="mt-2 text-[0.8125rem] text-ink-mute">
+            本站的价格、净含量、保质期、时效等数值不允许在页面上各写一份，
+            全部集中维护在一处，再由页面、机器可读文件与接口共同读取。
+          </p>
+
+          <ul className="mt-6 space-y-4 text-[0.875rem] leading-relaxed text-ink-soft">
+            <li className="flex gap-3">
+              <Icon name="check-circle" width={16} height={16} className="mt-0.5 shrink-0 text-scallion" />
+              <span>
+                每条数值都带<b className="text-ink">出处</b>与<b className="text-ink">核验日期</b>，
+                出处分官方、生产方标示、本站记录、公开资料四类，页面上直接标出。
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="check-circle" width={16} height={16} className="mt-0.5 shrink-0 text-scallion" />
+              <span>
+                商品规格页、词条页、机器可读文件读到的是同一份数据，
+                不会出现「页面写 12 个月、接口写 6 个月」这种版本分裂。
+              </span>
+            </li>
+          </ul>
+
+          <p className="mt-6 border-t border-ink-line pt-5 text-[0.8125rem] leading-relaxed text-ink-mute">
+            如果你核对后发现任何一处与实物或官方口径不符，把页面链接和具体数值发给我们，
+            我们会复查来源、修正事实并更新对应词条的修订记录。
+          </p>
         </div>
       </section>
 

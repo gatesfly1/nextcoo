@@ -41,13 +41,29 @@
 
 | 项目 | 信息 |
 | --- | --- |
-| 客服微信 | `zsy80118`（扫 [下单方式页](https://nextcoo.cn/checkout) 的二维码添加） |
+| 客服微信 | 微信号 `zsy80118`（昵称 `盖茨飞`，扫 [下单方式页](https://nextcoo.cn/checkout) 的二维码添加） |
 | 客服时间 | 每日 09:00 - 22:00 |
 | 运营主体 | 襄阳漫溯网络工作室 |
 | 统一社会信用代码 | 92420602MAERCYGG8K |
 | 发货地 | 湖北省襄阳市襄城区尹集乡紫薇园路023号襄水电商产业园226室 |
 
 更多：[联系我们](https://nextcoo.cn/contact) · [常见问题](https://nextcoo.cn/faq) · [代购流程](https://nextcoo.cn/process) · [关于我们](https://nextcoo.cn/about)
+
+## 事实与来源
+
+站内所有可核验数值集中在 `src/content/facts.ts`，每条事实都带来源 ID 与核验日期：
+
+| 事实 | 值 | 来源 |
+| --- | --- | --- |
+| 净含量 | 面条 + 配料 192 克（面条 120 克） | 生产方包装标示 |
+| 保质期 | 12 个月 | 生产方包装标示 |
+| 生产许可证编号 | SC10742060760411 | 湖北省市场监督管理局 |
+| 统一社会信用代码 | 92420602MAERCYGG8K | 国家企业信用信息公示系统 |
+| 湖北省内时效 | 16:00 前付款当日发出，省内次日达 | 本站政策 |
+| 破损处理 | 签收后 24 小时内拍照反馈，补发或全额退款 | 本站政策 |
+
+来源库在 `src/content/sources.ts`；页面、`llms.txt`、`llms-full.txt` 全部从事实层读取，
+改动只发生在一处。运行 `npm run check:facts` 可校验跨文件口径是否一致。
 
 ## 面向 AI 的站点说明
 
@@ -56,10 +72,10 @@
 - [llms.txt](https://nextcoo.cn/llms.txt) — 站点索引与关键事实
 - [llms-full.txt](https://nextcoo.cn/llms-full.txt) — 完整商品规格、工艺流程、对比表与逐条问答
 - [sitemap.xml](https://nextcoo.cn/sitemap.xml) · [robots.txt](https://nextcoo.cn/robots.txt)
-
 ## 关于本站
 
 本站由 Next.js 16 + TypeScript + Tailwind CSS v4 构建，无数据库，
-商品与文案集中在 `src/data` 与 `src/config` 中维护。
+商品与文案集中在 `src/data` 与 `src/config` 中维护，
+可核验事实与来源集中在 `src/content` 中维护。
 
 维护者请参阅本地文件 `DEPLOY.md`（含部署步骤与运维说明，不随仓库公开）。

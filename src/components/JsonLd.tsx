@@ -2,6 +2,16 @@ import { site } from "@/config/site";
 import { faqs } from "@/data/faq";
 import { products } from "@/data/products";
 import { stores } from "@/data/stores";
+import { facts } from "@/content/facts";
+
+/** 客服时间从事实层读取，结构化数据与页面文案保持同一口径 */
+const serviceHours = (() => {
+  const m = facts.serviceHours.value.match(/(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})/);
+  if (!m) {
+    throw new Error('事实 serviceHours 必须包含营业时段，例如「每日 09:00 - 22:00」');
+  }
+  return [m[1], m[2]];
+})();
 
 /**
  * JSON-LD 结构化数据组件
@@ -109,16 +119,10 @@ export function LocalBusinessJsonLd() {
           "Saturday",
           "Sunday",
         ],
-        opens: "09:00",
-        closes: "22:00",
+        opens: serviceHours[0],
+        closes: serviceHours[1],
       },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "5035",
-      bestRating: "5",
-    },
   };
 
   return (
@@ -265,13 +269,6 @@ export function ProductJsonLd({ slug }: { slug: string }) {
         returnFees: "https://schema.org/FreeReturn",
       },
     })),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating.value.toFixed(1),
-      reviewCount: product.rating.count,
-      bestRating: "5",
-      worstRating: "1",
-    },
   };
 
   return (

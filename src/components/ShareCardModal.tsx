@@ -6,6 +6,7 @@ import { ShareCardPreview, type ShareCardItem } from "@/components/ShareCard";
 import { CARD_WIDTH, CARD_HEIGHT } from "@/components/shareCardCss";
 import { Icon } from "@/components/Icon";
 import { site } from "@/config/site";
+import { facts } from "@/content/facts";
 
 const CARD_W = CARD_WIDTH;
 const CARD_H = CARD_HEIGHT;
@@ -90,7 +91,7 @@ export function ShareCardModal({
   open,
   onClose,
   items,
-  wechatName = "盖茨飞",
+  wechatName = facts.wechatNickname.value,
 }: ShareCardModalProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [orderNo, setOrderNo] = useState<string>("");

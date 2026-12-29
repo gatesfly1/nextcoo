@@ -9,6 +9,8 @@
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
     "check:syntax": "node scripts/check-syntax.mjs src",
+    "check:facts": "node scripts/check-facts.mjs",
+    "check": "npm run check:syntax && npm run check:facts",
     "cf:build": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build",
     "cf:preview": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "cross-env CF_DEPLOY=1 opennextjs-cloudflare build && opennextjs-cloudflare deploy"

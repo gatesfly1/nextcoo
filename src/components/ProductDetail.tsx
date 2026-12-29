@@ -9,6 +9,7 @@ import { Icon } from "@/components/Icon";
 import { useCart } from "@/components/CartProvider";
 import { ShareCardModal } from "@/components/ShareCardModal";
 import { shippingPolicy } from "@/config/site";
+import { facts } from "@/content/facts";
 
 export function ProductDetail({ product }: { product: Product }) {
   const { add } = useCart();
@@ -80,8 +81,8 @@ export function ProductDetail({ product }: { product: Product }) {
               </span>
               <span className="text-ink-line">|</span>
               <span className="flex items-center gap-1.5">
-                <Icon name="star" width={13} height={13} className="fill-noodle text-noodle" />
-                {product.rating.value} / {product.rating.count} 条评价
+                <Icon name="shield" width={13} height={13} />
+                {facts.scLicense.value}
               </span>
             </div>
           </div>

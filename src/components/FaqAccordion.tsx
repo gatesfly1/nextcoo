@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Faq } from "@/data/faq";
 import { Icon } from "@/components/Icon";
+import { SourceMeta } from "@/components/FactList";
 
 export function FaqAccordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -62,6 +63,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
                       {f.detail}
                     </p>
                   )}
+                  {f.sourceId && <SourceMeta sourceId={f.sourceId} />}
                 </div>
               </div>
             </div>

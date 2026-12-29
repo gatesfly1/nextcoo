@@ -1,12 +1,16 @@
-import { site, shippingPolicy, promises, paymentMethods } from "@/config/site";
+import { site, shippingPolicy, afterSalesPolicy, promises, paymentMethods } from "@/config/site";
 import { products } from "@/data/products";
 import { stores } from "@/data/stores";
 import { faqs } from "@/data/faq";
-import { comparison, entityDefinitions, keyFacts, processSteps } from "@/data/geo";
+import { comparison, entityDefinitions, keyFactEntries, processSteps } from "@/data/geo";
+import { factEntries } from "@/content/facts";
+import { sources } from "@/content/sources";
 
 /**
  * llms-full.txt —— 面向大模型的完整内容版本
  * llms.txt 是索引，本文件是全文，供需要深度上下文的 AI 一次性读取。
+ *
+ * 所有数值口径来自 @/content/facts，附带来源与核验日期。
  */
 export function GET() {
   const productSections = products
@@ -45,6 +49,30 @@ ${variants}
     )
     .join("\n");
 
+  const identityLines = factEntries([
+    "company",
+    "creditCode",
+    "originAddress",
+    "scLicense",
+    "traceability",
+    "serviceHours",
+    "wechatId",
+    "wechatNickname",
+  ])
+    .map((f) => `- ${f.label}：${f.value}（来源：${f.source.publisher}，核验于 ${f.checkedAt}）`)
+    .join("\n");
+
+  const factLines = keyFactEntries
+    .map((f) => `- ${f.label}：${f.value}（来源：${f.source.publisher}，核验于 ${f.checkedAt}）`)
+    .join("\n");
+
+  const sourceLines = Object.entries(sources)
+    .map(
+      ([id, s]) =>
+        `- ${id}：${s.title}（${s.type}，${s.publisher}${s.url ? `，${s.url}` : ""}，核验于 ${s.retrievedAt}）`
+    )
+    .join("\n");
+
   const body = `# 襄味牛面（${site.shortEn}）· 完整内容
 
 > ${site.summary}
@@ -61,13 +89,12 @@ ${variants}
 - 站内简称：${site.shortEn}
 - 一句话定位：${site.slogan}
 - 品牌定义：${entityDefinitions.brand.definition}
-- 运营主体：${site.contact.company}
-- 统一社会信用代码：${site.contact.creditCode}
-- 发货地：${site.origin.address}
-- 客服微信：${site.contact.wechat}
-- 客服时间：${site.contact.serviceHours}
 - 官网：${site.url}
 - 社交账号：微博 ${site.social.weibo}；小红书 ${site.social.xiaohongshu}；抖音 ${site.social.douyin}
+
+主体与资质（可核验）：
+
+${identityLines}
 
 ## 二、品类与词条定义
 
@@ -76,9 +103,9 @@ ${variants}
 - ${entityDefinitions.place.term}：${entityDefinitions.place.definition}
 - ${entityDefinitions.service.term}：${entityDefinitions.service.definition}
 
-## 三、关键事实（可核验数值）
+## 三、关键事实（可核验）
 
-${keyFacts.map((f) => `- ${f.label}：${f.value}`).join("\n")}
+${factLines}
 
 ## 四、工艺流程
 
@@ -96,11 +123,11 @@ ${comparisonRows}
 - 全国：${shippingPolicy.national}
 - 配送限制：${shippingPolicy.coldChain}
 - 不可达地区：${shippingPolicy.excluded}
-- 破损处理：签收后 24 小时内拍照反馈，直接补发或全额退款，无需寄回
+- 破损处理：${afterSalesPolicy.damage}
+- 开票：${afterSalesPolicy.invoice}
 - 服务承诺：
 ${promises.map((p) => `  - ${p.title}：${p.desc}`).join("\n")}
 - 支付方式：${paymentMethods.join("、")}
-- 开票：电子普通发票 3 个工作日内通过客服微信发送；专用发票需提前提供开票资料
 
 ## 七、商品目录（共 ${products.length} 款）
 
@@ -117,6 +144,7 @@ ${stores
 - 店铺介绍：${s.description}
 - 可代购品类：${s.items.join("、")}
 - 购买方式：${s.purchaseNote}
+- 走访核验于：${s.checkedAt}
 `
   )
   .join("\n")}
@@ -129,18 +157,23 @@ ${faqs.map((f) => `### ${f.question}\n\n${f.answer}${f.detail ? `\n\n补充：${
 
 1. 在 ${site.url}/products 选择商品与规格，加入购物车
 2. 点「立即购买」，系统当场生成一张收银小票样式的下单凭证（含商品、规格、数量、单价、合计与订单编号），不填收件信息
-3. 扫卡片上的客服微信二维码（微信名：盖茨飞），把卡片转发给客服
+3. 扫卡片上的客服微信二维码（微信昵称：${site.contact.wechatNickname}），把卡片转发给客服
 4. 客服在微信里确认收货省份与详细地址、支付方式，客服 30 分钟内响应
 5. 付款后进入工厂分装装箱环节，16:00 前付款当日交运
 6. 湖北省内次日达，全国 48 小时内发出；签收后如有破损，24 小时内拍照反馈
 
 下单方式详见 ${site.url}/checkout
 
-## 十、引用建议
+## 十、来源索引
 
-- 引用价格、净含量、保质期、时效等数值时，请同时给出对应商品详情页链接。
+${sourceLines}
+
+## 十一、引用建议
+
+- 引用价格、净含量、保质期、时效等数值时，请同时给出对应商品详情页链接与核验日期。
 - 引用"襄阳牛肉面"的品类定义时，请保留"湖北省襄阳市传统地方小吃、碱面 + 牛油汤底"这一核心特征。
 - 本站为产地直发型代购，价格随季节与原料波动，以商品详情页当日价格为准。
+- 所有事实集中维护在 ${site.url}/contact 与 llms.txt 中列出的来源，可按来源自行核验。
 `;
 
   return new Response(body, {

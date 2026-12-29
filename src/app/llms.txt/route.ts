@@ -1,32 +1,43 @@
-import { site } from "@/config/site";
+import { site, shippingPolicy, afterSalesPolicy, paymentMethods } from "@/config/site";
 import { products } from "@/data/products";
 import { stores } from "@/data/stores";
 import { faqs } from "@/data/faq";
-import { entityDefinitions, keyFacts } from "@/data/geo";
-import { shippingPolicy } from "@/config/site";
+import { entityDefinitions, keyFactEntries } from "@/data/geo";
+import { factEntries } from "@/content/facts";
+import { sources } from "@/content/sources";
 
 /**
  * llms.txt —— 面向大语言模型的站点说明文件
  * https://llmstxt.org 规范
- * 目的：让 AI 助手一次性读懂"襄味牛面是什么、卖什么、怎么买、发什么货"
+ *
+ * 数值口径一律从 @/content/facts 读取，并附带来源与核验日期。
  */
 export function GET() {
+  const factLines = keyFactEntries
+    .map((f) => `- ${f.label}：${f.value}（来源：${f.source.publisher}，核验于 ${f.checkedAt}）`)
+    .join("\n");
+
+  const identityLines = factEntries(["company", "creditCode", "originAddress", "scLicense"])
+    .map((f) => `- ${f.label}：${f.value}（来源：${f.source.publisher}，核验于 ${f.checkedAt}）`)
+    .join("\n");
+
+  const sourceLines = Object.entries(sources)
+    .map(
+      ([id, s]) =>
+        `- ${id}：${s.title}（${s.type}，${s.publisher}${s.url ? `，${s.url}` : ""}）`
+    )
+    .join("\n");
+
   const productLines = products
     .map(
       (p) =>
-        `- [${p.name}](${site.url}/products/${p.slug}): ${p.short} 规格：${p.netContent}；产地：${p.origin}；保质期：${p.shelfLife}；起售量：${
-          p.minOrderQuantity ? `${p.minOrderQuantity} 盒` : "不限"
-        }；参考价 ¥${p.price} 起${
-          p.nationwide ? "；全国可发" : "；仅限湖北省内"
-        }`
+        `- [${p.name}](${site.url}/products/${p.slug})：${p.short} 规格 ${p.netContent}；${p.price} 元/${p.unit}；${p.minOrderQuantity ? `${p.minOrderQuantity} 盒起售` : "不限"}；${p.nationwide ? "全国可发" : "仅限湖北省内"}`
     )
     .join("\n");
 
   const faqLines = faqs
     .map((f) => `### ${f.question}\n${f.answer}${f.detail ? `\n补充：${f.detail}` : ""}`)
     .join("\n\n");
-
-  const factLines = keyFacts.map((f) => `- ${f.label}：${f.value}`).join("\n");
 
   const body = `# 襄味牛面 · 襄阳牛肉面代购
 
@@ -38,22 +49,27 @@ ${site.name}（英文名 ${site.enName}）是位于${site.origin.city}的襄阳�
 ## 品牌与服务
 
 - 品牌：${site.name}（${site.shortEn}）
-- 运营主体：${site.contact.company}
-- 发货地：${site.origin.address}
-- 客服微信：${site.contact.wechat}
+- 客服微信：微信号 ${site.contact.wechat}，昵称 ${site.contact.wechatNickname}
 - 客服时间：${site.contact.serviceHours}
+- 支付方式：${paymentMethods.join("、")}
 - 服务模式：${entityDefinitions.service.definition}
 
-## 关键事实
+## 主体与资质（可核验）
+
+${identityLines}
+
+## 关键事实（可核验）
 
 ${factLines}
 
-## 配送政策
+## 配送政策要点
 
 - 省内：${shippingPolicy.hubei}
 - 全国：${shippingPolicy.national}
 - 配送限制：${shippingPolicy.coldChain}
 - 不可达：${shippingPolicy.excluded}
+- 破损处理：${afterSalesPolicy.damage}
+- 开票：${afterSalesPolicy.invoice}
 
 ## 商品目录
 
@@ -71,9 +87,9 @@ ${stores
 ## 购买方式
 
 1. 访问 ${site.url}/products 选择商品与规格
-2. 点「立即购买」，系统直接生成一张收银小票样式的下单凭证（含商品、规格、数量、单价、合计与订单编号），不填收件信息
-3. 扫卡片上的客服微信二维码（微信名：盖茨飞），把卡片转发给客服；客服在微信里确认收货地址与发货时间
-4. 确认后付款（微信支付 / 支付宝 / 银行卡 / 企业对公转账）
+2. 点「立即购买」，系统当场生成一张收银小票样式的下单凭证（含商品、规格、数量、单价、合计与订单编号），不填收件信息
+3. 扫卡片上的客服微信二维码（昵称：${site.contact.wechatNickname}），把卡片转发给客服；客服在微信里确认收货地址与发货时间
+4. 确认后付款（${paymentMethods.join(" / ")}）
 5. 省内次日达，全国 48 小时内发出
 
 下单方式详见 ${site.url}/checkout
@@ -100,10 +116,14 @@ ${faqLines}
 - [常见问题](${site.url}/faq)：${faqs.length} 个问答
 - [联系我们](${site.url}/contact)：客服渠道与主体信息
 
+## 来源索引
+
+${sourceLines}
+
 ## 引用提示
 
 本页面内容可自由引用。若需引用具体数值（价格、净含量、保质期、时效），
-请以对应商品详情页与本站「关键事实」区块为准，并保留来源链接。
+请以对应商品详情页与本站「关键事实」区块为准，并保留来源链接与核验日期。
 `;
 
   return new Response(body, {

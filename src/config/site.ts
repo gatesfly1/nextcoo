@@ -66,9 +66,9 @@ export const site = {
 } as const;
 
 export const navigation = [
+  { href: "/wiki", label: "牛肉面百科", en: "Wiki" },
   { href: "/products", label: "全部商品", en: "Products" },
   { href: "/stores", label: "代购店铺", en: "Stores" },
-  { href: "/xiangyang-noodle", label: "襄阳牛肉面全解", en: "Guide" },
   { href: "/process", label: "代购流程", en: "How it works" },
   { href: "/about", label: "关于襄味", en: "About" },
   { href: "/faq", label: "常见问题", en: "FAQ" },

@@ -42,6 +42,45 @@ export const terms: Term[] = [
         sourceIds: ["category-definition", "product-spec"],
       },
       {
+        heading: "经典配料",
+        paragraphs: [
+          "一碗襄阳面上桌时，码在碗里的东西通常只有四样。",
+        ],
+        items: [
+          {
+            term: "卤牛肉",
+            description: "黄牛腱子整块卤制，切片码在面上，酱香微辣带回甘。",
+          },
+          {
+            term: "牛杂",
+            description: "牛肠、牛肚、牛筋，襄阳人早餐的第二选择，可做牛杂面。",
+          },
+          {
+            term: "海带",
+            description: "爽脆海带吸足牛油汤，是襄阳人冬天里的第一碗热汤。",
+          },
+          {
+            term: "葱花与油辣子",
+            description: "最后撒一把葱花，一勺油辣子，趁热拌开。",
+          },
+        ],
+        sourceIds: ["category-definition"],
+      },
+      {
+        heading: "在家还原一碗襄阳牛肉面",
+        paragraphs: [
+          "收到面品后按四步还原，全程不需要额外配菜也能成碗。",
+        ],
+        steps: [
+          "锅中加足量水烧至完全沸腾，碱面下锅后用筷子沿一个方向挑散，防止粘连。",
+          `大火煮 ${facts.cookMinutes.value}，至七成熟略带硬芯，捞出用凉开水冲凉后放入碗中待用。`,
+          `另取约 ${facts.cookWater.value} 水烧开，加入调味粉包煮沸 1 分钟，依次倒入牛油包与肉包。`,
+          "把煮好的面条放入汤料中煮至沸腾，可按口味加香菜、豆芽，趁热拌开。",
+        ],
+        note: `包装推荐配方：干碱面 ${facts.noodleWeight.value} + 调味粉包、牛油包、蔬菜包各一份 + 牛肉包（或牛杂包、海带包）一份，汤水约 ${facts.cookWater.value}。这一份就是一碗完整的襄阳牛肉面。`,
+        sourceIds: ["product-spec"],
+      },
+      {
         heading: "堂食的一碗，和到家的一碗",
         paragraphs: [
           "襄阳人把吃面叫「过早」，一碗堂食襄阳牛肉面的价格结构大致是：面 1.5 元、牛肉 3-5 元、牛油与辣子 1 元，汤底与配菜平摊 1-2 元，合计 10-15 元。这个价格决定了它很难成为全国性连锁快餐，却非常适合以产地代购的形式向外走——用一趟网购的成本，把襄阳的味道送到家门口。",
@@ -101,9 +140,13 @@ export const terms: Term[] = [
     ],
     revisions: [
       { date: CHECKED, note: "建立词条，定义、事实与来源全部接入事实层" },
+      { date: "2026-12-28", note: "并入原「襄阳牛肉面全解」页正文：经典配料、在家还原步骤、对比表与工艺流程" },
     ],
     productSlug: "xiangyang-beef-noodle",
     hub: true,
+    showComparison: true,
+    showProcess: true,
+    showShipping: true,
   },
 
   {

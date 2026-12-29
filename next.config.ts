@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/shop", destination: "/products", permanent: true },
       { source: "/order", destination: "/checkout", permanent: true },
+      // 原「襄阳牛肉面全解」页已并入百科主词条，保留旧地址与权重
+      {
+        source: "/xiangyang-noodle",
+        destination: "/wiki/xiangyang-beef-noodle",
+        permanent: true,
+      },
     ];
   },
 };

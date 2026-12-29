@@ -56,12 +56,9 @@ export const site = {
    * 避免把无法核验的账号当成实体一致性证据。
    */
   social: {
-    /** 微博主页 */
-    weibo: "https://weibo.com/xiangwei-noodle",
-    /** 小红书主页 */
-    xiaohongshu: "https://www.xiaohongshu.com/user/profile/xiangwei-noodle",
-    /** 抖音主页 */
-    douyin: "https://www.douyin.com/user/xiangwei-noodle",
+    weibo: "",
+    xiaohongshu: "",
+    douyin: "",
   },
 } as const;
 

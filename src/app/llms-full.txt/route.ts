@@ -74,6 +74,14 @@ ${variants}
     )
     .join("\n");
 
+  const socialEntries = Object.entries(site.social)
+    .filter(([, url]) => Boolean(url))
+    .map(([platform, url]) => `${platform} ${url}`);
+
+  const socialLine = socialEntries.length
+    ? `- 社交账号：${socialEntries.join("；")}`
+    : "- 社交账号：暂未开设官方账号（全站仅以站内联系方式为准）";
+
   const body = `# 襄味牛面（${site.shortEn}）· 完整内容
 
 > ${site.summary}
@@ -91,7 +99,7 @@ ${variants}
 - 一句话定位：${site.slogan}
 - 品牌定义：${entityDefinitions.brand.definition}
 - 官网：${site.url}
-- 社交账号：微博 ${site.social.weibo}；小红书 ${site.social.xiaohongshu}；抖音 ${site.social.douyin}
+${socialLine}
 
 主体与资质（可核验）：
 

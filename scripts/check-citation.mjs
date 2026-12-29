@@ -81,9 +81,11 @@ for (const r of citationLog) {
 
 const cited = records.filter((r) => r.cited).length;
 const accurate = records.filter((r) => r.accurate).length;
+// 准确率只在已引用的记录上计算：未被引用时无从判断准不准
+const accuracyBase = cited;
 const coverage = monitorQuestions.length ? checkedIds.size / monitorQuestions.length : 0;
 const citeRate = records.length ? cited / records.length : 0;
-const accuracyRate = records.length ? accurate / records.length : 0;
+const accuracyRate = accuracyBase ? accurate / accuracyBase : 0;
 
 const pct = (n) => `${(n * 100).toFixed(0)}%`;
 
@@ -92,7 +94,9 @@ console.log("=".repeat(52));
 console.log(`目标问题    ${monitorQuestions.length} 条`);
 console.log(`已核查      ${checkedIds.size} 条（覆盖 ${pct(coverage)}）`);
 console.log(`引用率      ${records.length ? `${pct(citeRate)}（${cited}/${records.length}）` : "暂无数据"}`);
-console.log(`引用准确率  ${pct(accuracyRate)}（${accurate}/${records.length}）`);
+console.log(
+  `引用准确率  ${accuracyBase ? `${pct(accuracyRate)}（${accurate}/${accuracyBase}）` : "暂无数据（尚无被引用记录）"}`
+);
 if (samples.length) {
   console.log(`示例记录    ${samples.length} 条（不计入统计）`);
 }
@@ -133,6 +137,7 @@ const report = {
     accurate,
     citeRate: Number((citeRate * 100).toFixed(1)),
     accuracyRate: Number((accuracyRate * 100).toFixed(1)),
+    accuracyBase,
   },
   questions: monitorQuestions.map((q) => ({
     ...q,

@@ -383,6 +383,36 @@ for (const file of collectFiles(SRC, [".ts", ".tsx"])) {
 }
 
 /* ------------------------------------------------------------------ *
+ * 11. 不得出现占位式外链（可核验性要求）
+ * ------------------------------------------------------------------ */
+const PLACEHOLDER_PATTERNS = [
+  /example\.(com|org|net)/i,
+  /your[-_]?(site|domain|company)/i,
+  /xxx/i,
+  /待补|占位|placeholder/i,
+];
+
+for (const file of collectFiles(SRC, [".ts", ".tsx"])) {
+  const text = readFileSync(file, "utf8");
+  const urls = text.match(/https?:\/\/[^\s"'`)]+/g) ?? [];
+  for (const url of urls) {
+    if (PLACEHOLDER_PATTERNS.some((re) => re.test(url))) {
+      error(`${rel(file)} 出现占位式外链「${url}」：外链必须指向真实可访问的地址`);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 12. 社交账号要么留空，要么是真实主页地址
+ * ------------------------------------------------------------------ */
+for (const [platform, url] of Object.entries(site.social ?? {})) {
+  if (!url) continue;
+  if (!/^https?:\/\/(weibo\.com|www\.xiaohongshu\.com|www\.douyin\.com)\//.test(url)) {
+    error(`site.social.${platform}「${url}」不是已开设平台的真实主页地址`);
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * 输出
  * ------------------------------------------------------------------ */
 for (const w of warnings) console.log(`! ${w}`);

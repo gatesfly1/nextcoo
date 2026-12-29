@@ -62,7 +62,10 @@ export function OrganizationJsonLd() {
         availableLanguage: ["zh-CN"],
       },
     ],
-    sameAs: [site.social.weibo, site.social.xiaohongshu, site.social.douyin],
+    ...(() => {
+      const sameAs = [site.social.weibo, site.social.xiaohongshu, site.social.douyin].filter(Boolean);
+      return sameAs.length ? { sameAs } : {};
+    })(),
     vatID: site.contact.creditCode,
     knowsAbout: [
       "襄阳牛肉面",

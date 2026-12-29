@@ -40,16 +40,18 @@ const sourcesDef = {
   "sc-license": {
     title: "食品生产许可",
     type: "官方",
-    publisher: "湖北省市场监督管理局",
+    publisher: "国家市场监督管理总局（食品生产许可获证企业信息查询平台）",
+    url: "https://spaqjg.e-cqs.cn/spscxk/",
     retrievedAt: "2026-12-27",
-    note: "可在全国食品生产许可获证企业信息查询系统中按许可证编号检索核验。",
+    note: "在查询平台选择「湖北」，按许可证编号或企业全称检索，可查看许可证编号、获证类别、发证机关与有效期。",
   },
   "company-registration": {
     title: "经营主体登记信息",
     type: "官方",
     publisher: "国家企业信用信息公示系统",
+    url: "https://www.gsxt.gov.cn/corp-query-homepage.html",
     retrievedAt: "2026-12-27",
-    note: "按统一社会信用代码可在国家企业信用信息公示系统检索核验。",
+    note: "按统一社会信用代码或企业名称检索，可查看登记状态、住所、行政许可与行政处罚。",
   },
   "site-policy": {
     title: "本站配送与售后政策",
@@ -77,10 +79,11 @@ const sourcesDef = {
   },
   "category-definition": {
     title: "襄阳牛肉面品类说明",
-    type: "公开资料",
-    publisher: "襄阳市人民政府、湖北省文化和旅游厅公开介绍",
+    type: "官方",
+    publisher: "襄阳市人民政府（今日襄阳）",
+    url: "http://www.xiangyang.gov.cn/zxzx/jrgz/202611/t20261104_4082190.shtml",
     retrievedAt: "2026-12-27",
-    note: "「襄阳牛肉面」为湖北省襄阳市地方传统风味小吃，相关背景见当地政府与文旅公开资料。",
+    note: "市政府公开报道可核验品类归属与风味特征（麻、辣、鲜、香）；湖北省人民政府门户网站同步报道见 https://www.hubei.gov.cn/hbfb/szsm/202611/t20261103_6051037.shtml 。",
   },
 } satisfies Record<string, Source>;
 

@@ -134,10 +134,14 @@ export default function ContactPage() {
               <Icon name="check-circle" width={16} height={16} className="mt-0.5 shrink-0 text-scallion" />
               <span>
                 想自己取数，可以直接读
+                <Link href="/api/facts.json" className="mx-1 underline decoration-ink-line underline-offset-2 hover:text-lacquer">
+                  事实接口
+                </Link>
+                与
                 <Link href="/wiki" className="mx-1 underline decoration-ink-line underline-offset-2 hover:text-lacquer">
                   牛肉面百科
                 </Link>
-                ，词条与事实都带来源和核验日期。
+                ，二者都带来源与核验日期。
               </span>
             </li>
           </ul>

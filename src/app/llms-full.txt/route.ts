@@ -176,11 +176,11 @@ ${sourceLines}
 ${terms
   .map(
     (t) =>
-      `- [${t.title}](${site.url}/wiki/${t.slug})（${t.type}）：${t.summary}`
+      `- [${t.title}](${site.url}/wiki/${t.slug})（${t.type}）：${t.summary}｜全文：${site.url}/wiki/llms/${t.slug}｜JSON：${site.url}/api/wiki/${t.slug}`
   )
   .join("\n")}
 
-词条集合页：${site.url}/wiki
+词条集合页：${site.url}/wiki ｜ 机器可读索引：${site.url}/wiki/llms.txt
 
 ## 十二、引用建议
 

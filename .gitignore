@@ -48,6 +48,11 @@ server.log
 # 内部运维文档（不上传 GitHub）
 DEPLOY.md
 
+# AI 引用监测数据（不上传 GitHub、不部署到线上）
+/local/monitor.ts
+/local/citation-log.ts
+/local/report.json
+
 # vercel
 .vercel
 

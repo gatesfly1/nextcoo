@@ -71,6 +71,7 @@
 
 - 词条数据：`src/content/terms/`
 - 页面：`/wiki`（索引）、`/wiki/{slug}`（词条页）
+- 机器可读：`/wiki/llms.txt`（索引）、`/wiki/llms/{slug}`（单词条全文）、`/api/wiki/{slug}`（结构化 JSON）
 - 结构化数据：`DefinedTermSet` / `DefinedTerm` / `Article`（含 `citation`）/ `FAQPage`
 
 词条正文里的数值引用事实层，每个章节可挂来源，页尾保留修订记录。
@@ -80,9 +81,32 @@
 
 本站提供结构化内容供大模型检索与引用：
 
-- [llms.txt](https://nextcoo.cn/llms.txt) — 站点索引与关键事实
-- [llms-full.txt](https://nextcoo.cn/llms-full.txt) — 完整商品规格、工艺流程、对比表与逐条问答
-- [sitemap.xml](https://nextcoo.cn/sitemap.xml) · [robots.txt](https://nextcoo.cn/robots.txt)
+| 入口 | 用途 |
+| --- | --- |
+| [llms.txt](https://nextcoo.cn/llms.txt) | 站点索引 + 关键事实（含来源与核验日期） |
+| [llms/products.txt](https://nextcoo.cn/llms/products.txt) | 商品目录分片：完整规格、卖点、食用方法 |
+| [llms/faq.txt](https://nextcoo.cn/llms/faq.txt) | 问答分片：每条答案可独立引用 |
+| [llms/policy.txt](https://nextcoo.cn/llms/policy.txt) | 配送、售后、开票政策与主体信息 |
+| [wiki/llms.txt](https://nextcoo.cn/wiki/llms.txt) | 词条库索引 |
+| [wiki/llms/{slug}](https://nextcoo.cn/wiki/llms/xiangyang-beef-noodle) | 单条词条全文 |
+| [llms-full.txt](https://nextcoo.cn/llms-full.txt) | 整站全量，适合需要深度上下文时一次性读取 |
+| [api/facts.json](https://nextcoo.cn/api/facts.json) | 全部数值、来源与核验日期的 JSON |
+| [api/wiki/{slug}](https://nextcoo.cn/api/wiki/xiangyang-beef-noodle) | 单条词条的结构化 JSON |
+| [sitemap.xml](https://nextcoo.cn/sitemap.xml) | 站点地图索引（指向三个子地图） |
+
+## AI 引用监测（本地工具）
+
+跟踪 AI 检索系统回答襄阳牛肉面相关问题时，是否引用本站、引用得准不准。
+这套数据**不上 GitHub、不部署到线上**，避免把目标问题集与内容缺口公开出去。
+
+- 数据位置：`local/monitor.ts`（目标问题集）、`local/citation-log.ts`（核查记录），该目录已在 `.gitignore` 中
+- 运行报告：`npm run citation` → 终端输出覆盖率、引用率、逐条状态，并在 `local/report.json` 落一份快照
+- 校验：问题 ID 唯一、目标路径必须是真实站内路径、记录与问题集对得上
+
+核查一次的方法：在任一 AI 检索系统里问目标问题集的原句，记录是否引用本站，
+再对照该问题的要点判断引用是否准确，把结果追加到 `citation-log.ts` 即可。
+示例记录带 `sample` 标记，不计入统计。
+
 ## 关于本站
 
 本站由 Next.js 16 + TypeScript + Tailwind CSS v4 构建，无数据库，

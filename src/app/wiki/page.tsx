@@ -47,6 +47,9 @@ export default function WikiIndexPage() {
               从主词条开始
               <Icon name="arrow-right" width={16} height={16} />
             </Link>
+            <Link href="/wiki/llms.txt" className="btn btn-ghost">
+              机器可读索引
+            </Link>
           </div>
 
           <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-ink-line pt-8 sm:grid-cols-3">

@@ -11,6 +11,7 @@
  *  6. 不得出现无来源的评分数据（aggregateRating / rating）
  *  7. README 商品表与商品数据一致
  *  8. 词条库一致性（slug/ID 唯一、来源与事实引用有效、相关词条指向存在）
+ *  9. 机器可读入口文件必须齐全
  *
  * AI 引用监测的校验与报告在 scripts/check-citation.mjs（本地运行，数据不在仓库内）。
  */
@@ -346,6 +347,39 @@ for (const t of terms) {
 
 if (hubCount !== 1) {
   error(`主题簇必须恰好有 1 个核心词条（hub），当前为 ${hubCount} 个`);
+}
+
+/* ------------------------------------------------------------------ *
+ * 9. 机器可读接口与分片必须存在
+ * ------------------------------------------------------------------ */
+const requiredRoutes = [
+  "src/app/llms.txt/route.ts",
+  "src/app/llms-full.txt/route.ts",
+  "src/app/llms/products.txt/route.ts",
+  "src/app/llms/faq.txt/route.ts",
+  "src/app/llms/policy.txt/route.ts",
+  "src/app/wiki/llms.txt/route.ts",
+  "src/app/api/facts.json/route.ts",
+  "src/app/sitemap.xml/route.ts",
+  "src/app/sitemap-pages.xml/route.ts",
+  "src/app/sitemap-products.xml/route.ts",
+  "src/app/sitemap-terms.xml/route.ts",
+];
+
+for (const r of requiredRoutes) {
+  if (!existsSync(join(ROOT, r))) {
+    error(`机器可读入口缺失：${r}`);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 10. 内部工具不得出现在生产代码里
+ * ------------------------------------------------------------------ */
+for (const file of collectFiles(SRC, [".ts", ".tsx"])) {
+  const text = readFileSync(file, "utf8");
+  if (text.includes('"/monitor"') || text.includes("'/monitor'")) {
+    error(`${rel(file)} 引用了 /monitor：AI 引用监测是本地工具，不应出现在生产代码中`);
+  }
 }
 
 /* ------------------------------------------------------------------ *

@@ -36,8 +36,8 @@ export async function generateMetadata({
       images: [
         {
           url: product.image ?? "/og-image.png",
-          width: 1200,
-          height: 630,
+          width: 800,
+          height: 800,
           alt: product.name,
         },
       ],

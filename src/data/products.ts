@@ -64,11 +64,20 @@ export type Product = {
   minOrderQuantity?: number;
 };
 
+/**
+ * 品牌通用包装详情长图（751×6998）：冲煮步骤 + 三款产品参数 + 生产许可证 + 工厂实拍。
+ * 三款商品共用，牛杂面与海带面只引用这一份。
+ */
+const DETAIL_IMAGE = "/img/products/xiangyang-noodle-detail.jpg";
+
+/** 牛肉面专属详情长图（751×8657）：额外含大块牛肉、醇厚牛油等牛肉面专属卖点，只在牛肉面页展示 */
+const BEEF_DETAIL_IMAGE = "/img/products/xiangyang-beef-noodle-detail.jpg";
+
 export const products: Product[] = [
   {
     slug: "xiangyang-beef-noodle",
     image: "/img/products/xiangyang-beef-noodle.jpg",
-    detailImages: ["/img/products/xiangyang-beef-noodle.jpg"],
+    detailImages: [BEEF_DETAIL_IMAGE, DETAIL_IMAGE],
     name: "襄阳牛肉面",
     short: `香辣牛油风味，大块真牛肉 + 劲爽碱面，${minOrderQuantity} 盒起售。`,
     description:
@@ -122,7 +131,7 @@ export const products: Product[] = [
   {
     slug: "xiangyang-offal-noodle",
     image: "/img/products/xiangyang-offal-noodle.jpg",
-    detailImages: ["/img/products/xiangyang-offal-noodle.jpg"],
+    detailImages: [DETAIL_IMAGE],
     name: "襄阳牛杂面",
     short: `牛杂浓汤风味，大块牛杂 + 劲爽碱面，${minOrderQuantity} 盒起售。`,
     description:
@@ -176,7 +185,7 @@ export const products: Product[] = [
   {
     slug: "xiangyang-seaweed-noodle",
     image: "/img/products/xiangyang-seaweed-noodle.jpg",
-    detailImages: ["/img/products/xiangyang-seaweed-noodle.jpg"],
+    detailImages: [DETAIL_IMAGE],
     name: "襄阳海带面",
     short: `爽脆海带 + 劲爽碱面，牛骨浓汤暖胃，${minOrderQuantity} 盒起售。`,
     description:

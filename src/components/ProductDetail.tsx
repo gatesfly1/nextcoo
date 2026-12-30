@@ -273,9 +273,9 @@ export function ProductDetail({ product }: { product: Product }) {
             src={src}
             alt={`${product.name} 商品详情原图`}
             width={751}
-            height={1200}
+            height={src.includes("beef-noodle-detail") ? 8657 : 6998}
             sizes="(max-width: 768px) 100vw, 768px"
-            className="mt-4 w-full rounded-md border border-ink-line"
+            className="mt-4 h-auto w-full rounded-md border border-ink-line"
           />
         </section>
       ))}

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
+    "og:terms": "node scripts/generate-term-og.mjs",
     "check:syntax": "node scripts/check-syntax.mjs src",
     "check:facts": "node scripts/check-facts.mjs",
     "citation": "node scripts/check-citation.mjs",

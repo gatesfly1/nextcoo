@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { TermCard } from "@/components/wiki/TermCard";
-import { terms, termsByType } from "@/content/terms";
+import { terms, termsByType, termSetFaqs } from "@/content/terms";
 import { factEntries } from "@/content/facts";
 import { site } from "@/config/site";
-import { DefinedTermSetJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, DefinedTermSetJsonLd, TermSetFaqJsonLd } from "@/components/JsonLd";
+
+const OG_IMAGE = "/og-image.png";
 
 export const metadata: Metadata = {
   title: "襄阳牛肉面百科 | 可核验的襄阳牛肉面词条",
@@ -13,9 +15,25 @@ export const metadata: Metadata = {
     "襄阳牛肉面的可核验词条库：品类定义、碱面工艺、牛油汤底与油辣子、在家煮法、与热干面拉面的区别、本地面馆名录。每条词条标注来源与核验日期。",
   alternates: { canonical: "/wiki" },
   openGraph: {
+    type: "website",
     title: "襄阳牛肉面百科 · 襄味牛面",
     description: "每条词条标注来源与核验日期，可直接引用与核对。",
     url: `${site.url}/wiki`,
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "襄阳牛肉面百科 · 襄味牛面",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "襄阳牛肉面百科 · 襄味牛面",
+    description: "每条词条标注来源与核验日期，可直接引用与核对。",
+    images: [OG_IMAGE],
   },
 };
 
@@ -125,6 +143,25 @@ export default function WikiIndexPage() {
         </div>
       </section>
 
+      {/* 关于词条库的常见问题 */}
+      <section className="border-b border-ink-line bg-paper-deep/40">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="font-display text-[1.375rem] font-bold sm:text-[1.5rem]">
+            关于这份词条库
+          </h2>
+          <dl className="mt-10 divide-y divide-ink-line border-y border-ink-line">
+            {termSetFaqs.map((f) => (
+              <div key={f.question} className="py-6">
+                <dt className="font-display text-[1.0625rem] font-bold">{f.question}</dt>
+                <dd className="mt-2.5 text-[0.9375rem] leading-[1.9] text-ink-soft">
+                  {f.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* 使用说明 */}
       <section className="mx-auto max-w-5xl px-5 py-16">
         <div className="rounded-lg border border-lacquer/25 bg-lacquer/[0.04] p-7">
@@ -160,6 +197,13 @@ export default function WikiIndexPage() {
       </section>
 
       <DefinedTermSetJsonLd />
+      <TermSetFaqJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "首页", url: site.url },
+          { name: "牛肉面百科", url: `${site.url}/wiki` },
+        ]}
+      />
     </>
   );
 }

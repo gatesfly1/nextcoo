@@ -5,7 +5,7 @@ import { faqs } from "@/data/faq";
 import { comparison, entityDefinitions, keyFactEntries, processSteps } from "@/data/geo";
 import { factEntries } from "@/content/facts";
 import { sources } from "@/content/sources";
-import { terms } from "@/content/terms";
+import { terms, termSetFaqs } from "@/content/terms";
 
 /**
  * llms-full.txt —— 面向大模型的完整内容版本
@@ -189,6 +189,10 @@ ${terms
   .join("\n")}
 
 词条集合页：${site.url}/wiki ｜ 机器可读索引：${site.url}/wiki/llms.txt
+
+关于词条库：
+
+${termSetFaqs.map((f) => `- ${f.question}\n  ${f.answer}`).join("\n")}
 
 ## 十二、引用建议
 

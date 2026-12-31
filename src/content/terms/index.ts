@@ -7,7 +7,7 @@
  */
 
 import { facts, minOrderQuantity } from "@/content/facts";
-import type { Term } from "./types";
+import type { Term, TermFaq } from "./types";
 
 const CHECKED = "2026-12-27";
 
@@ -30,6 +30,10 @@ export const terms: Term[] = [
       "hubeiShipping",
       "nationalShipping",
       "damagePolicy",
+      "categoryClassification",
+      "xiangyangLocalShops",
+      "nationalStoreCount",
+      "brandValue",
     ],
     sections: [
       {
@@ -89,6 +93,15 @@ export const terms: Term[] = [
         sourceIds: ["site-policy", "product-spec"],
       },
       {
+        heading: "这碗面已经从街头小吃走到全国",
+        paragraphs: [
+          `襄阳牛肉面历经 300 余年传承，风味特征是「麻、辣、鲜、香」，现为湖北省襄阳市的地方风味小吃，获评湖北「十大楚菜名点」与「中国消费名品」。`,
+          `规模上，襄阳市有牛肉面馆 ${facts.xiangyangLocalShops.value}，全国实体门店${facts.nationalStoreCount.value}；${facts.brandValue.value}。`,
+          "从街头小店到中央厨房、从现煮堂食到预包装速食产品，襄阳牛肉面已经走出一条完整的产业链。本站做的正是这条链路最末端的一环：把预包装成品面送到外地人的厨房里。",
+        ],
+        sourceIds: ["category-definition", "brand-scale-report"],
+      },
+      {
         heading: "三个常被搞混的说法",
         paragraphs: [
           "第一，襄阳面不是「辣油面」。它的辣来自油辣子里的辣椒和牛油的融合，香先于辣到达口腔，辣度是可以靠调味包增减的。",
@@ -141,6 +154,7 @@ export const terms: Term[] = [
     revisions: [
       { date: CHECKED, note: "建立词条，定义、事实与来源全部接入事实层" },
       { date: "2026-12-28", note: "并入原「襄阳牛肉面全解」页正文：经典配料、在家还原步骤、对比表与工艺流程" },
+      { date: "2026-12-31", note: "补充官方公开报道的品牌规模数据，新增产业规模章节" },
     ],
     productSlug: "xiangyang-beef-noodle",
     hub: true,
@@ -466,15 +480,22 @@ export const terms: Term[] = [
     summary:
       "本站走访记录的部分襄阳本地面馆，堂食现做，可代购热面到外地。这类店铺商品不在线标价，购买前需联系客服确认款式、数量、辣度与配送方式。",
     sourceId: "store-record",
-    factIds: ["minOrderQuantityFact", "hubeiShipping", "nationalShipping"],
+    factIds: [
+      "minOrderQuantityFact",
+      "hubeiShipping",
+      "nationalShipping",
+      "xiangyangLocalShops",
+      "nationalStoreCount",
+    ],
     sections: [
       {
         heading: "我们记录了什么",
         paragraphs: [
           "走访记录以「这碗面能不能还原、能不能送到外地」为标准：面体是不是碱面现压、汤底是不是牛骨加牛油、店里支不支持按口味下单、能不能安排配送到外地。",
+          `襄阳本地牛肉面馆规模很大：襄阳市有牛肉面馆 ${facts.xiangyangLocalShops.value}，全国实体门店${facts.nationalStoreCount.value}（襄阳市人民政府与湖北省人民政府门户公开报道）。本页收录的只是本站走访记录过的一部分，不代表全部。`,
           "记录会随门店调整而变化，页面上每条记录都标注了核验日期。代购成品面与门店现做的区别见「堂食的一碗，和到家的一碗」。",
         ],
-        sourceIds: ["store-record", "site-policy"],
+        sourceIds: ["store-record", "site-policy", "category-definition"],
       },
       {
         heading: "代购流程",
@@ -496,15 +517,35 @@ export const terms: Term[] = [
         answer:
           "以走访当日记录为准，页面上标注了核验日期。门店调整营业时间或品类后，下次走访会更新记录并同步修改核验日期。",
       },
+      {
+        question: "襄阳本地还有哪些牛肉面馆？数量有多少？",
+        answer: `襄阳市牛肉面馆 ${facts.xiangyangLocalShops.value}，全国实体门店${facts.nationalStoreCount.value}（襄阳市人民政府与湖北省人民政府门户公开报道，2026 年 11 月）。本页收录的是本站走访记录过的一部分，不代表全部。`,
+      },
+      {
+        question: "去襄阳吃面和买代购面，哪个更划算？",
+        answer:
+          "堂食一碗襄阳牛肉面的价格结构大致是：面 1.5 元、牛肉 3-5 元、牛油与辣子 1 元，汤底与配菜平摊 1-2 元，合计 10-15 元。若本来就要去襄阳，直接在店里吃更划算；代购的价值在于不用专程跑一趟也能在家煮。",
+      },
     ],
     related: ["xiangyang-beef-noodle", "cook-at-home", "xiangyang-vs-others"],
-    revisions: [{ date: CHECKED, note: "建立词条" }],
+    revisions: [
+      { date: CHECKED, note: "建立词条" },
+      { date: "2026-12-31", note: "补充官方公开报道的面馆与门店规模数据，新增两条常见问题" },
+    ],
   },
 ];
 
 /** 按 slug 取词条 */
 export function getTerm(slug: string): Term | undefined {
   return terms.find((t) => t.slug === slug);
+}
+
+/**
+ * 词条配图（1200×630 社交分享图）
+ * 由 scripts/generate-term-og.mjs 生成，路径与 slug 一一对应。
+ */
+export function termOgImage(slug: string): string {
+  return `/og/wiki/${slug}.jpg`;
 }
 
 /** 取相关词条 */
@@ -524,5 +565,34 @@ export function termsByType() {
   }
   return [...map.entries()];
 }
+
+/**
+ * 词条集合页（/wiki）的常见问题
+ *
+ * 回答的是「这套词条库怎么用、能不能引用」这类问题，
+ * 与词条自身的领域问答分开维护。
+ */
+export const termSetFaqs: TermFaq[] = [
+  {
+    question: "襄阳牛肉面百科是什么？收录哪些内容？",
+    answer:
+      `这是襄味牛面维护的襄阳牛肉面主题词条库，共 ${terms.length} 条词条，覆盖品类、工艺、配料、做法、对比、门店 ${new Set(terms.map((t) => t.type)).size} 类主题。每条词条写明定义、关键事实与出处，并标注核验日期。`,
+  },
+  {
+    question: "这些词条里的数字可靠吗？可以直接引用吗？",
+    answer:
+      "词条正文里的数值不在正文里重复定义，统一来自站内事实层，页面、llms.txt 与 JSON 接口读取同一份数据，不会出现两个版本。每条数值都标注了来源性质（官方 / 生产方标示 / 本站记录 / 公开资料）与核验日期，引用时一并给出即可。",
+  },
+  {
+    question: "词条多久更新一次？内容有误怎么办？",
+    answer:
+      "词条末尾保留修订记录，事实被改动时同步更新，便于追溯。如果发现某条内容与来源不符，可在「联系我们」页反馈，我们会核对来源后修订并更新修订记录。",
+  },
+  {
+    question: "机器可以直接读取这套词条吗？",
+    answer:
+      "可以。/wiki/llms.txt 是词条索引，/wiki/llms/{slug} 给单条词条的全文，/api/wiki/{slug} 给结构化 JSON（含事实 ID、来源与核验日期），全站另有 /llms.txt 与 /llms-full.txt 汇总商品、政策与主体信息。",
+  },
+];
 
 export type { Term } from "./types";

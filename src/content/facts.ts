@@ -210,6 +210,26 @@ const factsDef = {
     sourceId: "category-definition",
     checkedAt: "2026-12-27",
   },
+
+  // —— 品类规模（来源：官方公开报道）——
+  xiangyangLocalShops: {
+    label: "襄阳市牛肉面馆数量",
+    value: "7600 余家",
+    sourceId: "category-definition",
+    checkedAt: "2026-12-31",
+  },
+  nationalStoreCount: {
+    label: "全国实体门店数量",
+    value: "超过 2.8 万家，带动就业超 15 万人",
+    sourceId: "brand-scale-report",
+    checkedAt: "2026-12-31",
+  },
+  brandValue: {
+    label: "品牌价值评估",
+    value: "2025 至 2026 年度评估为 269.58 亿元（武汉大学质量发展战略研究院）",
+    sourceId: "brand-scale-report",
+    checkedAt: "2026-12-31",
+  },
 } satisfies Record<string, Fact>;
 
 /** 事实 ID 联合类型，由事实库实际内容推导 */

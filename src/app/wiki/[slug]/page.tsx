@@ -6,7 +6,7 @@ import { FactList, SourceMeta } from "@/components/FactList";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { TermCard } from "@/components/wiki/TermCard";
-import { getRelatedTerms, getTerm, terms } from "@/content/terms";
+import { getRelatedTerms, getTerm, terms, termOgImage } from "@/content/terms";
 import { factEntries } from "@/content/facts";
 import { getProduct } from "@/data/products";
 import { site, shippingPolicy } from "@/config/site";
@@ -30,14 +30,25 @@ export async function generateMetadata({
   const term = getTerm(slug);
   if (!term) return { title: "词条不存在" };
 
+  const title = `${term.title} · 襄阳牛肉面百科`;
+  const image = termOgImage(term.slug);
+
   return {
     title: `${term.title} - 襄阳牛肉面百科`,
     description: term.summary,
     alternates: { canonical: `/wiki/${term.slug}` },
     openGraph: {
-      title: `${term.title} · 襄阳牛肉面百科`,
+      type: "article",
+      title,
       description: term.summary,
       url: `${site.url}/wiki/${term.slug}`,
+      images: [{ url: image, width: 1200, height: 630, alt: title, type: "image/jpeg" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: term.summary,
+      images: [image],
     },
   };
 }

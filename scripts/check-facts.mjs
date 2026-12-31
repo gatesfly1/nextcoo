@@ -338,6 +338,11 @@ for (const t of terms) {
   if (t.revisions.length === 0) {
     error(`词条 ${t.slug} 缺少修订记录`);
   }
+  // 词条配图必须已生成，否则 og:image 会指向 404
+  const ogImage = join(ROOT, "public", "og", "wiki", `${t.slug}.jpg`);
+  if (!existsSync(ogImage)) {
+    error(`词条 ${t.slug} 的配图缺失：${rel(ogImage)}，请运行 npm run og:terms`);
+  }
   for (const r of t.revisions) {
     if (!isValidDate(r.date)) {
       error(`词条 ${t.slug} 的修订日期 "${r.date}" 不是合法日期`);
@@ -369,6 +374,21 @@ const requiredRoutes = [
 for (const r of requiredRoutes) {
   if (!existsSync(join(ROOT, r))) {
     error(`机器可读入口缺失：${r}`);
+  }
+}
+
+// 词条集合页的问答必须同时出现在机器可读分片里，否则 AI 读不到
+{
+  const { termSetFaqs } = loadTs(join(SRC, "content", "terms", "index.ts"));
+  if (termSetFaqs.length === 0) {
+    error("词条集合页缺少常见问题：termSetFaqs 为空");
+  }
+  const readableRoutes = ["src/app/wiki/llms.txt/route.ts", "src/app/llms-full.txt/route.ts"];
+  for (const r of readableRoutes) {
+    const text = readFileSync(join(ROOT, r), "utf8");
+    if (!text.includes("termSetFaqs")) {
+      error(`${r} 未引用 termSetFaqs：集合页问答未进入机器可读内容`);
+    }
   }
 }
 

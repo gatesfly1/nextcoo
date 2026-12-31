@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { terms } from "@/content/terms";
+import { terms, termSetFaqs } from "@/content/terms";
 import { factEntries } from "@/content/facts";
 import { sources } from "@/content/sources";
 
@@ -38,6 +38,10 @@ ${lines}
 - 集合页：${site.url}/wiki
 - 结构化数据：DefinedTermSet / DefinedTerm / Article（含 citation）见各词条页
 - 事实总览：${site.url}/llms.txt
+
+## 关于词条库
+
+${termSetFaqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
 
 ## 来源索引
 

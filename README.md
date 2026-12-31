@@ -77,6 +77,9 @@
 词条正文里的数值引用事实层，每个章节可挂来源，页尾保留修订记录。
 新增词条：在 `src/content/terms/index.ts` 里加一条 `Term`，并补上 `related` 双向关联。
 
+每条词条配一张 1200×630 分享图（`public/og/wiki/{slug}.jpg`），由 `npm run og:terms`
+生成，供 `og:image` 与 `Article.image` 使用；新增词条后需重新生成，否则 `npm run check:facts` 会报错。
+
 ## 面向 AI 的站点说明
 
 本站提供结构化内容供大模型检索与引用：

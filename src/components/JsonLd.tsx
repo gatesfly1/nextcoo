@@ -4,7 +4,7 @@ import { products } from "@/data/products";
 import { stores } from "@/data/stores";
 import { facts } from "@/content/facts";
 import { sources } from "@/content/sources";
-import { getTerm, terms } from "@/content/terms";
+import { getTerm, terms, termOgImage, termSetFaqs } from "@/content/terms";
 
 /** 客服时间从事实层读取，结构化数据与页面文案保持同一口径 */
 const serviceHours = (() => {
@@ -460,6 +460,7 @@ export function ArticleJsonLd({ slug }: { slug: string }) {
     headline: term.title,
     description: term.summary,
     url: `${site.url}/wiki/${term.slug}`,
+    image: [`${site.url}${termOgImage(term.slug)}`],
     mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/wiki/${term.slug}` },
     inLanguage: "zh-CN",
     datePublished: revisions[0]?.date ?? term.revisions[0]?.date,
@@ -497,6 +498,29 @@ export function TermFaqJsonLd({ slug }: { slug: string }) {
     "@type": "FAQPage",
     "@id": `${site.url}/wiki/${term.slug}#faq`,
     mainEntity: term.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** 词条集合页问答：FAQPage（说明词条库本身怎么用，与词条领域问答分开） */
+export function TermSetFaqJsonLd() {
+  if (termSetFaqs.length === 0) return null;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/wiki#faq`,
+    mainEntity: termSetFaqs.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },

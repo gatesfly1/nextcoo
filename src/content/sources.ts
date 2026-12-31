@@ -85,6 +85,14 @@ const sourcesDef = {
     retrievedAt: "2026-12-27",
     note: "市政府公开报道可核验品类归属与风味特征（麻、辣、鲜、香）；湖北省人民政府门户网站同步报道见 https://www.hubei.gov.cn/hbfb/szsm/202611/t20261103_6051037.shtml 。",
   },
+  "brand-scale-report": {
+    title: "襄阳牛肉面品牌价值与产业规模",
+    type: "官方",
+    publisher: "湖北省人民政府门户网站（来源：湖北日报）",
+    url: "https://www.hubei.gov.cn/hbfb/szsm/202611/t20261103_6051037.shtml",
+    retrievedAt: "2026-12-31",
+    note: "省政府门户转载《襄阳牛肉面品牌价值近270亿元》，可核验品牌价值评估结论、全国实体门店数量与带动就业规模。",
+  },
 } satisfies Record<string, Source>;
 
 /** 来源 ID 联合类型，由来源库实际内容推导 */

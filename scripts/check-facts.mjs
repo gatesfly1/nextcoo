@@ -348,6 +348,12 @@ for (const t of terms) {
       error(`词条 ${t.slug} 的修订日期 "${r.date}" 不是合法日期`);
     }
   }
+  // 修订记录按最新在前排列：sitemap 的 lastmod 与 API 的 lastCheckedAt 都依赖这一顺序
+  for (let i = 1; i < t.revisions.length; i++) {
+    if (t.revisions[i - 1].date < t.revisions[i].date) {
+      error(`词条 ${t.slug} 的修订记录未按最新在前排列（${t.revisions[i - 1].date} 应排在 ${t.revisions[i].date} 之后）`);
+    }
+  }
 }
 
 if (hubCount !== 1) {

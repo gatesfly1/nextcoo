@@ -152,9 +152,9 @@ export const terms: Term[] = [
       "xiangyang-noodle-shops",
     ],
     revisions: [
-      { date: CHECKED, note: "建立词条，定义、事实与来源全部接入事实层" },
-      { date: "2026-12-28", note: "并入原「襄阳牛肉面全解」页正文：经典配料、在家还原步骤、对比表与工艺流程" },
       { date: "2026-12-31", note: "补充官方公开报道的品牌规模数据，新增产业规模章节" },
+      { date: "2026-12-28", note: "并入原「襄阳牛肉面全解」页正文：经典配料、在家还原步骤、对比表与工艺流程" },
+      { date: CHECKED, note: "建立词条，定义、事实与来源全部接入事实层" },
     ],
     productSlug: "xiangyang-beef-noodle",
     hub: true,
@@ -529,8 +529,8 @@ export const terms: Term[] = [
     ],
     related: ["xiangyang-beef-noodle", "cook-at-home", "xiangyang-vs-others"],
     revisions: [
-      { date: CHECKED, note: "建立词条" },
       { date: "2026-12-31", note: "补充官方公开报道的面馆与门店规模数据，新增两条常见问题" },
+      { date: CHECKED, note: "建立词条" },
     ],
   },
 ];
@@ -546,6 +546,14 @@ export function getTerm(slug: string): Term | undefined {
  */
 export function termOgImage(slug: string): string {
   return `/og/wiki/${slug}.jpg`;
+}
+
+/**
+ * 取词条最近一次修订日期
+ * 不依赖 revisions 数组的排列顺序，按日期取最大值。
+ */
+export function latestRevisionDate(term: Term): string {
+  return term.revisions.reduce((latest, r) => (r.date > latest ? r.date : latest), "");
 }
 
 /** 取相关词条 */

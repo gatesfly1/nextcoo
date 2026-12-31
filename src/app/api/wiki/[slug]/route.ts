@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { getTerm, terms } from "@/content/terms";
+import { getTerm, terms, latestRevisionDate } from "@/content/terms";
 import { factEntries } from "@/content/facts";
 
 /**
@@ -41,7 +41,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     related: term.related,
     revisions: term.revisions,
     productSlug: term.productSlug,
-    lastCheckedAt: term.revisions[0]?.date,
+    lastCheckedAt: latestRevisionDate(term),
   };
 
   return Response.json(payload, {
